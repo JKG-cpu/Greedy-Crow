@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bt6u65kul3e5r"]
+
+[ext_resource type="Script" uid="uid://cv8akwwriluy4" path="res://scripts/map_chunk.gd" id="1_prcgp"]
+
+[sub_resource type="TileSet" id="TileSet_kwduh"]
+
+[node name="MapChunk" type="TileMapLayer" unique_id=2063265533]
+tile_set = SubResource("TileSet_kwduh")
+script = ExtResource("1_prcgp")
+
+[node name="Entities" type="Node2D" parent="." unique_id=255765724]

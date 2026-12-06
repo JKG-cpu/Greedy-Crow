@@ -1,12 +1,6 @@
 [gd_scene format=3 uid="uid://bkdrnnx2g853c"]
 
-[ext_resource type="PackedScene" uid="uid://bcaw3sfd4dtqo" path="res://scenes/ground.tscn" id="1_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://bh8m8bux1rqb6" path="res://scenes/player.tscn" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://0w0g1wqldlco" path="res://scripts/main.gd" id="1_o5qli"]
 
 [node name="Node2D" type="Node2D" unique_id=2128438920]
-
-[node name="Node2D" parent="." unique_id=1060409309 instance=ExtResource("1_0wfyh")]
-position = Vector2(194, 139)
-
-[node name="CharacterBody2D" parent="." unique_id=1216901156 instance=ExtResource("2_sugp2")]
-position = Vector2(75, 7)
+script = ExtResource("1_o5qli")
