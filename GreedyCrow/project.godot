@@ -10,14 +10,19 @@ config_version=5
 
 [application]
 
-config/name="Just Keep Gambling"
+config/name="Greedy Crow"
+run/main_scene="uid://bkdrnnx2g853c"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://assets/images/icon.svg"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [physics]
 
