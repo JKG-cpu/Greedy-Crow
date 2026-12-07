@@ -2,50 +2,73 @@ class_name MapChunk
 extends TileMapLayer
 
 # --- TileSet Settings ---
-@export var terrain_set: int = 0
-@export var default_terrain: int = 0
-@export var high_height_terrain: int = 1
+@export var source_id: int = 0
+@export var top_row_y: int = 1
 
 # --- Generation Settings ---
 @export var vertical_gap: int = 4 # Amt of tiles between each platform, change depending on character jump
-# TODO: Create func to randomize the amt and platforms per row based on size of map
 @export var minimum_platform_width: int = 2
 @export var maximum_platform_width: int = 5 
+@export var required_empty_space: int = 5 # Tile amount of empty space needed
+@export var platform_height: int = 2 # How many layers per platform
 @export var platforms_per_row: int = 2
 
 @onready var entities: Node2D = $Entities
 
-func generate(width: int, height: int, current_height: int = 0) -> TileMapLayer:
-	clear()
+func generate(width: int, height: int, _current_height: int = 0) -> TileMapLayer:
+	# Use _current_height layer for stage changing (when player_pos.y > _current_height)
 	
-	var cells_by_terrain: Dictionary = {}
+	clear()
 	
 	var y: int = height - 1
 	while y >= 0:
-		var world_height := current_height + (height - y)
-		var terrain_id := _pick_tile_for_height(world_height)
-		
-		if not cells_by_terrain.has(terrain_id):
-			cells_by_terrain[terrain_id] = []
+		var lane_width: int = width / platforms_per_row
 		
 		for i in range(platforms_per_row):
-			var plat_width := randi_range(minimum_platform_width, maximum_platform_width)
-			var starting_x := randi_range(0, max(0, width - plat_width))
+			var lane_start: int = i * lane_width
 			
-			for offset in range(plat_width):
-				if not cells_by_terrain.has(terrain_id):
-					var new_list: Array[Vector2i] = []
-					cells_by_terrain[terrain_id] = new_list
-				cells_by_terrain[terrain_id].append(Vector2i(starting_x + offset, y))
-				
+			var lane_end: int = lane_start + lane_width - (1 if i < platforms_per_row - 1 else 0)
+			var available_width: int = lane_end - lane_start
+			
+			if available_width < minimum_platform_width:
+				continue
+			
+			var max_w: int = min(maximum_platform_width, available_width) 
+			var plat_width := randi_range(minimum_platform_width, max_w)
+			var starting_x := randi_range(lane_start, lane_end - plat_width)
+			
+			for x_offset in range(plat_width):
+				for y_offset in range(platform_height):
+					var cell_pos := Vector2i(starting_x + x_offset, y + y_offset)
+					var atlas_coords := _get_platform_atlas_coords(x_offset, plat_width, y_offset)
+					set_cell(cell_pos, source_id, atlas_coords)
+		
 		y -= vertical_gap
-
-	for terrain_id in cells_by_terrain:
-		set_cells_terrain_connect(cells_by_terrain[terrain_id], terrain_set, terrain_id)
+		var amts := _randomize_platform_amount(width)
+		minimum_platform_width = amts.x
+		maximum_platform_width = amts.y
 	
 	return self
 
-func _pick_tile_for_height(world_height: int) -> int:
-	# TODO: Check world height to change stage
-	# IE: if world_height > Y: return nxt_stage_terrain
-	return default_terrain
+func _get_platform_atlas_coords(x_idx: int, total_w: int, y_idx: int) -> Vector2i:
+	var atlas_x: int = 1
+	if x_idx == 0:
+		atlas_x = 0
+	
+	elif x_idx == total_w - 1:
+		atlas_x = 2
+	
+	else:
+		atlas_x = 1
+	
+	var atlas_y: int = top_row_y
+	if y_idx == 0:
+		atlas_y = top_row_y
+	
+	else:
+		atlas_y = top_row_y + 1
+	
+	return Vector2i(atlas_x, atlas_y)
+
+func _randomize_platform_amount(width: int) -> Vector2i:
+	return Vector2i(2, randi_range(4, width - required_empty_space))

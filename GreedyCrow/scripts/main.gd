@@ -2,19 +2,15 @@ extends Node2D
 
 const MAP_CHUNK_SCENE: PackedScene = preload("res://scenes/map_chunk.tscn")
 
-@export var chunk_width: int = 16 # X Map Size
+@export var chunk_width: int = 40 # X Map Size
 @export var chunk_height: int = 32 # Y Map Size
 
 var highest_y_pixel: float = 0.0
 var total_tiles_climbed: int = 0
 
 func _ready() -> void:
-	# TEST: Spawning Chunks on top of eachother
-	# Spawn First chunk
 	spawn_next_chunk()
 	
-	# Spawn second chunk
-	spawn_next_chunk()
 	
 func spawn_next_chunk() -> TileMapLayer:
 	var new_chunk: MapChunk = MAP_CHUNK_SCENE.instantiate()

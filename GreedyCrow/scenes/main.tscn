@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bkdrnnx2g853c"]
 
 [ext_resource type="Script" uid="uid://0w0g1wqldlco" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://d23p4dd6dxasi" path="res://scenes/debug_camera.tscn" id="2_0wfyh"]
 
 [node name="Node2D" type="Node2D" unique_id=2128438920]
 script = ExtResource("1_o5qli")
+
+[node name="DebugCamera" parent="." unique_id=529139823 instance=ExtResource("2_0wfyh")]
