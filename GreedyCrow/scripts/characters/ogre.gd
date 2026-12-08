@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 @export var speed: float = 250.0
 @export var detection_distance: float = 300.0
-@export var attack_distance: float = 60.0
+@export var attacking_distance: float = 60.0
 
 enum State { IDLE, CHASE, ATTACK, STUNNED }
 var current_state: State = State.IDLE
@@ -28,7 +28,7 @@ func _physics_process(_delta: float) -> void:
 	var distance_to_player := global_position.distance_to(player.global_position)
 	
 	if current_state != State.ATTACK:
-		if distance_to_player <= attack_distance:
+		if distance_to_player <= attacking_distance:
 			current_state = State.ATTACK
 		elif distance_to_player <= detection_distance:
 			current_state = State.CHASE
