@@ -3,7 +3,6 @@ extends CharacterBody2D
 
 @export var speed: float = 350.0
 @export var jump: float = 600.0
-@export var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @export var detection_distance: float = 300.0
 @export var attacking_distance: float = 120.0
@@ -22,7 +21,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
-		velocity.y += gravity * delta
+		velocity.y += get_gravity().y * delta
 
 	if player == null:
 		velocity.x = 0.0
@@ -79,7 +78,7 @@ func start_jump_windup() -> void:
 	
 	velocity.y = -jump
 
-	var airtime := (2.0 * jump) / gravity
+	var airtime := (2.0 * jump) / get_gravity().y
 	var distance_x := target_x - global_position.x
 	velocity.x = distance_x / airtime
 

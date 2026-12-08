@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0w0g1wqldlco" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://bh8m8bux1rqb6" path="res://scenes/characters/player.tscn" id="2_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://kd3mbvi66d5r" path="res://scenes/characters/slime.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://d26jj47tr2vip" path="res://scenes/helpers/sample_object.tscn" id="3_lnu2h"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oeb7h"]
 
@@ -21,4 +21,5 @@ position = Vector2(-90, 67)
 [node name="Camera2D" type="Camera2D" parent="Crow" unique_id=802716706]
 position = Vector2(90, -67)
 
-[node name="Slime" parent="." unique_id=193212492 instance=ExtResource("3_lnu2h")]
+[node name="Sample Object" parent="." unique_id=1604401840 instance=ExtResource("3_lnu2h")]
+position = Vector2(107, 55)
