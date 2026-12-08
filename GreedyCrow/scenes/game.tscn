@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bkdrnnx2g853c"]
+
+[ext_resource type="Script" uid="uid://0w0g1wqldlco" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bh8m8bux1rqb6" path="res://scenes/characters/player.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://ds1hftp533ul3" path="res://scenes/characters/ogre.tscn" id="3_lbhrr"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oeb7h"]
+
+[node name="Node2D" type="Node2D" unique_id=2128438920]
+script = ExtResource("1_o5qli")
+
+[node name="Area2D" type="CharacterBody2D" parent="." unique_id=2122345531]
+position = Vector2(2, 188)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1424378396]
+shape = SubResource("WorldBoundaryShape2D_oeb7h")
+
+[node name="Crow" parent="." unique_id=1216901156 groups=["Crow"] instance=ExtResource("2_lnu2h")]
+position = Vector2(-90, 67)
+
+[node name="Camera2D" type="Camera2D" parent="Crow" unique_id=802716706]
+position = Vector2(90, -67)
+
+[node name="Ogre" parent="." unique_id=392901850 instance=ExtResource("3_lbhrr")]
+position = Vector2(173, 66)

@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://ds1hftp533ul3"]
+
+[ext_resource type="Texture2D" uid="uid://dxcuk7nq66epo" path="res://assets/images/characters/Ogre/Ogre.png" id="1_7sbh4"]
+[ext_resource type="Script" uid="uid://c1i5722lvj4tu" path="res://scripts/characters/ogre.gd" id="1_25huq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25huq"]
+atlas = ExtResource("1_7sbh4")
+region = Rect2(0, 138, 69, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5fgi"]
+atlas = ExtResource("1_7sbh4")
+region = Rect2(69, 138, 69, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxfo6"]
+atlas = ExtResource("1_7sbh4")
+region = Rect2(138, 138, 69, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1yfw"]
+atlas = ExtResource("1_7sbh4")
+region = Rect2(0, 207, 69, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxfvf"]
+atlas = ExtResource("1_7sbh4")
+region = Rect2(0, 0, 69, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opam8"]
+atlas = ExtResource("1_7sbh4")
+region = Rect2(0, 69, 69, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ls2ep"]
+atlas = ExtResource("1_7sbh4")
+region = Rect2(69, 69, 69, 69)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kaqnl"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_25huq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5fgi")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_fxfo6")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1yfw")
+}, {
+"duration": 0.2,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1yfw")
+}],
+"loop": 1,
+"name": &"Hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxfvf")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opam8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ls2ep")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oeb7h"]
+radius = 26.0
+height = 70.0
+
+[node name="Ogre" type="CharacterBody2D" unique_id=392901850]
+script = ExtResource("1_25huq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=522905604]
+sprite_frames = SubResource("SpriteFrames_kaqnl")
+animation = &"Walk"
+frame_progress = 0.15430342
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767291886]
+shape = SubResource("CapsuleShape2D_oeb7h")
