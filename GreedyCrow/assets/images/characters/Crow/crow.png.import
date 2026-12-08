@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpdrddvowd8lj"
-path="res://.godot/imported/sprite_sheet.png-e3eeea9ea2c9c3fcef061b13acf314db.ctex"
+uid="uid://c20eoxhuw40sm"
+path="res://.godot/imported/crow.png-0118921c73592918ac45edf9c2d8ffb0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/Crow/sprite_sheet.png"
-dest_files=["res://.godot/imported/sprite_sheet.png-e3eeea9ea2c9c3fcef061b13acf314db.ctex"]
+source_file="res://assets/images/characters/Crow/crow.png"
+dest_files=["res://.godot/imported/crow.png-0118921c73592918ac45edf9c2d8ffb0.ctex"]
 
 [params]
 

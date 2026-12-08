@@ -6,7 +6,7 @@ const MAP_CHUNK_SCENE: PackedScene = preload("res://scenes/map_chunk.tscn")
 @export var chunk_height: int = 32 # Y Map Size
 
 var highest_y_pixel: float = 0.0
-var total_tiles_climbed: int = 0
+var total_tiles_generated: int = 0
 
 func _ready() -> void:
 	spawn_next_chunk()
@@ -17,7 +17,7 @@ func spawn_next_chunk() -> TileMapLayer:
 	
 	add_child(new_chunk)
 	
-	var layer: TileMapLayer = new_chunk.generate(chunk_width, chunk_height, total_tiles_climbed)
+	var layer: TileMapLayer = new_chunk.generate(chunk_width, chunk_height, total_tiles_generated)
 	
 	var tile_pixel_height: int = layer.tile_set.tile_size.y
 	var chunk_pixel_height: float = chunk_height * tile_pixel_height
@@ -25,5 +25,5 @@ func spawn_next_chunk() -> TileMapLayer:
 	highest_y_pixel -= chunk_pixel_height
 	layer.position = Vector2(0, highest_y_pixel)
 	
-	total_tiles_climbed += chunk_height
+	total_tiles_generated += chunk_height
 	return layer
