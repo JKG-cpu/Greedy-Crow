@@ -9,9 +9,7 @@ var highest_y_pixel: float = 0.0
 var total_tiles_generated: int = 0
 
 func _ready() -> void:
-	#spawn_next_chunk()
-	pass
-	
+	spawn_next_chunk()
 	
 func spawn_next_chunk() -> TileMapLayer:
 	var new_chunk: MapChunk = MAP_CHUNK_SCENE.instantiate()
@@ -19,6 +17,7 @@ func spawn_next_chunk() -> TileMapLayer:
 	add_child(new_chunk)
 	
 	var layer: TileMapLayer = new_chunk.generate(chunk_width, chunk_height, total_tiles_generated)
+	new_chunk.spawn_objects()
 	
 	var tile_pixel_height: int = layer.tile_set.tile_size.y
 	var chunk_pixel_height: float = chunk_height * tile_pixel_height

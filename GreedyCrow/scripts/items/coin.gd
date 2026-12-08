@@ -1,0 +1,2 @@
+class_name Coin
+extends CharacterBody2D

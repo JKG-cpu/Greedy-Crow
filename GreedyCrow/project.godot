@@ -25,6 +25,10 @@ window/stretch/scale=2.0
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[global_group]
+
+weapon=""
+
 [input]
 
 dcam_left={
