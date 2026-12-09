@@ -15,10 +15,13 @@ var can_act: bool = true
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
+	current_state = State.IDLE
+	
 	player = get_tree().get_first_node_in_group("Crow")
 
 func _physics_process(_delta: float) -> void:
 	if current_state == State.STUNNED or player == null:
+		player = get_tree().get_first_node_in_group("Crow")
 		velocity = Vector2.ZERO
 		move_and_slide()
 		update_animation()

@@ -17,6 +17,8 @@ var player: Node2D = null
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
+	current_state = State.IDLE
+	
 	player = get_tree().get_first_node_in_group("Crow")
 
 func _physics_process(delta: float) -> void:
@@ -26,6 +28,7 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		velocity.x = 0.0
 		move_and_slide()
+		update_animation()
 		return
 
 	var distance_to_player := global_position.distance_to(player.global_position)

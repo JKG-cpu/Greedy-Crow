@@ -13,7 +13,7 @@ func _ready() -> void:
 	
 func spawn_next_chunk() -> TileMapLayer:
 	var new_chunk: MapChunk = MAP_CHUNK_SCENE.instantiate()
-	
+		
 	add_child(new_chunk)
 	
 	var layer: TileMapLayer = new_chunk.generate(chunk_width, chunk_height, total_tiles_generated)
