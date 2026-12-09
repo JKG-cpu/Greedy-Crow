@@ -93,7 +93,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y4r1p")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_d2wvv")
 }, {
 "duration": 1.0,
@@ -101,7 +101,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Shoot",
-"speed": 2.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -122,6 +122,9 @@ size = Vector2(20, 4)
 radius = 8.0
 height = 28.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kaqnl"]
+size = Vector2(9, 4)
+
 [node name="Crow" type="CharacterBody2D" unique_id=1216901156 groups=["Crow"]]
 collision_layer = 0
 script = ExtResource("1_g2els")
@@ -133,8 +136,9 @@ shape = SubResource("CapsuleShape2D_kaqnl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=760180463]
 sprite_frames = SubResource("SpriteFrames_uy3nd")
-animation = &"Jump"
-frame_progress = 0.32093325
+animation = &"Shoot"
+frame = 2
+frame_progress = 0.41716704
 
 [node name="HitBox" type="Area2D" parent="Pivot" unique_id=980625324]
 collision_layer = 8
@@ -156,3 +160,11 @@ script = ExtResource("4_mybf1")
 position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_kwduh")
 debug_color = Color(0.81697994, 0.28778428, 0.7239771, 0.41960785)
+
+[node name="Projectile" type="Area2D" parent="Pivot" unique_id=630523864]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Projectile" unique_id=125205190]
+position = Vector2(6, -10)
+shape = SubResource("RectangleShape2D_kaqnl")
+disabled = true
+debug_color = Color(0.71321255, 0.48457992, 1.92523e-07, 0.41960785)

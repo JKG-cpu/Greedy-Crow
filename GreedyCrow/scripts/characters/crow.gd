@@ -12,13 +12,18 @@ var has_jumped: bool = false
 @onready var anim: AnimatedSprite2D = $Pivot/AnimatedSprite2D
 @onready var pivot: Node2D = $Pivot
 @onready var hurtbox: Hurtbox = $Pivot/HurtBox
+@onready var projectile_area: Area2D = $Pivot/Projectile
 
-enum State { IDLE, WALK, JUMP }
+@onready var projectile_scene: PackedScene = preload("res://scenes/items/projectile.tscn")
+
+enum State { IDLE, WALK, JUMP, SHOOT }
 var current_state: State = State.IDLE
 
 func _ready() -> void:
 	health = max_health
 	hurtbox.hit_recieved.connect(_take_damage)
+	
+	projectile_area.disable_mode = CollisionObject2D.DISABLE_MODE_KEEP_ACTIVE
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -45,6 +50,9 @@ func _physics_process(delta: float) -> void:
 		current_state = State.JUMP
 	elif direction != 0:
 		current_state = State.WALK
+	elif Input.is_action_just_pressed(&"player_shoot"):
+		current_state = State.SHOOT
+		shoot()
 	else:
 		current_state = State.IDLE
 
@@ -55,6 +63,8 @@ func _physics_process(delta: float) -> void:
 			anim.play(&"Walk")
 		State.JUMP:
 			anim.play(&"Jump")
+		State.SHOOT:
+			anim.play(&"Shoot")
 
 
 func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
@@ -66,3 +76,12 @@ func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 		player_dead.emit()
 		#anim.play(&"Death")
 		queue_free()
+
+
+func shoot() -> void:
+	# Get the viewing direction
+	# Get the spawn position (center of area rect
+	# Spawn the projectile
+	# Shoot the projectile to the current direction
+	var project_tile_position: Vector2 = projectile_area.global_position
+	var viewing_direction: Vector2 = global_position
