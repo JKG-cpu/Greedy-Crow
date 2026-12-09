@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 @export var speed: float = 250.0
 @export var detection_distance: float = 300.0
-@export var attacking_distance: float = 60.0
+@export var attacking_distance: float = 20.0
 
 enum State { IDLE, CHASE, ATTACK, STUNNED }
 var current_state: State = State.IDLE
@@ -25,9 +25,11 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Crow")
 
 func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y += get_gravity().y * delta
+	
 	if current_state == State.STUNNED or player == null:
 		player = get_tree().get_first_node_in_group("Crow")
-		velocity.y = get_gravity().y * delta
 		move_and_slide()
 		update_animation()
 		return
@@ -45,15 +47,18 @@ func _physics_process(delta: float) -> void:
 	
 	match current_state:
 		State.IDLE:
-			velocity = Vector2.ZERO
+			velocity.x = 0.0
 		
 		State.CHASE:
 			var dir_x := signf(player.global_position.x - global_position.x)
 			velocity.x = dir_x * speed
 		
 		State.ATTACK:
-			velocity = Vector2.ZERO
+			velocity.x = 0.0
 			attack_action()
+		
+		State.STUNNED:
+			velocity = Vector2.ZERO
 	
 	move_and_slide()
 	update_animation()
@@ -88,8 +93,6 @@ func attack_action() -> void:
 
 func _attacked(amount: float, _hitbox: Hitbox) -> void:
 	health -= amount
-	
-	print("Current Ogre Health: ", health)
 	
 	current_state = State.STUNNED
 	

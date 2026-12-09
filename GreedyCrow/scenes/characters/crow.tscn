@@ -142,7 +142,7 @@ frame_progress = 0.41716704
 
 [node name="HitBox" type="Area2D" parent="Pivot" unique_id=980625324]
 collision_layer = 8
-collision_mask = 4
+collision_mask = 0
 script = ExtResource("3_svp7y")
 damage = 15.0
 
@@ -153,7 +153,7 @@ debug_color = Color(0.8457827, 0, 0.14328304, 0.41960785)
 
 [node name="HurtBox" type="Area2D" parent="Pivot" unique_id=2121786875]
 collision_layer = 2
-collision_mask = 0
+collision_mask = 16
 script = ExtResource("4_mybf1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HurtBox" unique_id=1952947549]

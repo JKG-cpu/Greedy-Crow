@@ -20,7 +20,7 @@ shape = SubResource("CircleShape2D_kaqnl")
 [node name="Pivot" type="Node2D" parent="." unique_id=1814195131]
 
 [node name="Hitbox" type="Area2D" parent="Pivot" unique_id=575477099]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 5
 script = ExtResource("2_6cy4k")
 

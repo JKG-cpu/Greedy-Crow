@@ -118,8 +118,6 @@ func _attacked(amount: float, _hitbox: Hitbox) -> void:
 	health -= amount
 	current_state = State.STUNNED
 	
-	print("Current Slime Health: ", health)
-	
 	if health <= 0:
 		#anim.play(&"Death")
 		queue_free()

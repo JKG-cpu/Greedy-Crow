@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 signal player_dead
 
-@export var speed: float = 300.0
+@export var speed: float = 250.0
 @export var jump: float = 450.0
 var max_health: float = 100.0
 var health: float
@@ -46,13 +46,14 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	if Input.is_action_just_pressed(&"player_shoot"):
+		shoot()
+		current_state = State.SHOOT
+
 	if not is_on_floor():
 		current_state = State.JUMP
 	elif direction != 0:
 		current_state = State.WALK
-	elif Input.is_action_just_pressed(&"player_shoot"):
-		current_state = State.SHOOT
-		shoot()
 	else:
 		current_state = State.IDLE
 
@@ -69,8 +70,7 @@ func _physics_process(delta: float) -> void:
 
 func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 	health -= dmg
-	print("Current Player Health: ", health)
-
+	
 	# INFO: Restart game signal needs to be sent
 	if health <= 0:
 		player_dead.emit()
@@ -79,9 +79,11 @@ func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 
 
 func shoot() -> void:
-	# Get the viewing direction
-	# Get the spawn position (center of area rect
-	# Spawn the projectile
-	# Shoot the projectile to the current direction
-	var project_tile_position: Vector2 = projectile_area.global_position
-	var viewing_direction: Vector2 = global_position
+	var spawn_pos: Vector2 = global_position
+	var aim_dir: Vector2 = spawn_pos.direction_to(get_global_mouse_position())
+	if aim_dir.is_zero_approx():
+		aim_dir = Vector2.RIGHT
+
+	var projectile := projectile_scene.instantiate()
+	get_tree().current_scene.add_child(projectile)
+	projectile.launch(spawn_pos, aim_dir)

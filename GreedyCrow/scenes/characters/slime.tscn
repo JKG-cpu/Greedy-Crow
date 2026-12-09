@@ -86,6 +86,7 @@ radius = 12.0
 size = Vector2(24, 4.5)
 
 [node name="Slime" type="CharacterBody2D" unique_id=193212492]
+collision_layer = 0
 script = ExtResource("1_v1yb0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=334202354]
@@ -99,6 +100,8 @@ sprite_frames = SubResource("SpriteFrames_kaqnl")
 animation = &"Idle"
 
 [node name="HitBox" type="Area2D" parent="Pivot" unique_id=1726601839]
+collision_layer = 16
+collision_mask = 0
 script = ExtResource("3_gh1sf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitBox" unique_id=1365246104]
@@ -107,6 +110,8 @@ shape = SubResource("CircleShape2D_m0h2b")
 debug_color = Color(0.73360103, 0.10421652, 0.19198677, 0.41960785)
 
 [node name="HurtBox" type="Area2D" parent="Pivot" unique_id=1620225004]
+collision_layer = 4
+collision_mask = 8
 script = ExtResource("4_72r5k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HurtBox" unique_id=2124875064]
