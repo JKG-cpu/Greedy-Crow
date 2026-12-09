@@ -1,15 +1,24 @@
 extends CharacterBody2D
 
 
+signal player_dead
+
 @export var speed: float = 300.0
 @export var jump: float = 450.0
-var health: float = 100.0
+var max_health: float = 100.0
+var health: float
 var has_jumped: bool = false
 
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var anim: AnimatedSprite2D = $Pivot/AnimatedSprite2D
+@onready var pivot: Node2D = $Pivot
+@onready var hurtbox: Hurtbox = $Pivot/HurtBox
 
 enum State { IDLE, WALK, JUMP }
 var current_state: State = State.IDLE
+
+func _ready() -> void:
+	health = max_health
+	hurtbox.hit_recieved.connect(_take_damage)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -21,7 +30,12 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("player_left", "player_right")
 	if direction:
 		velocity.x = direction * speed
-		anim.flip_h = direction < 0
+		
+		if direction < 0:
+			pivot.scale.x = -1
+		elif direction > 0:
+			pivot.scale.x = 1
+		
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 
@@ -43,9 +57,12 @@ func _physics_process(delta: float) -> void:
 			anim.play(&"Jump")
 
 
-func take_damage(amt: float) -> void:
-	health -= amt
-	
-	# INFO: Restart game signal
+func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
+	health -= dmg
+	print("Current Player Health: ", health)
+
+	# INFO: Restart game signal needs to be sent
 	if health <= 0:
-		pass
+		player_dead.emit()
+		#anim.play(&"Death")
+		queue_free()

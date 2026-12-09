@@ -10,14 +10,19 @@ var target_x: float = 0.0
 
 enum State { IDLE, CHASE, WINDUP, JUMPING, COOLDOWN, STUNNED }
 var current_state: State = State.IDLE
-var health: float = 50.0
+var max_health: float = 50.0
+var health: float
 
 var player: Node2D = null
 
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var pivot: Node2D = $Pivot
+@onready var anim: AnimatedSprite2D = $Pivot/AnimatedSprite2D
+@onready var hurtbox: Hurtbox = $Pivot/HurtBox
 
 func _ready() -> void:
 	current_state = State.IDLE
+	health = max_health
+	hurtbox.hit_recieved.connect(_attacked)
 	
 	player = get_tree().get_first_node_in_group("Crow")
 
@@ -93,7 +98,10 @@ func start_cooldown() -> void:
 
 func update_animation() -> void:
 	if velocity.x != 0:
-		anim.flip_h = velocity.x < 0
+		if velocity.x < 1:
+			pivot.scale.x = -1
+		elif velocity.x > 1:
+			pivot.scale.x = 1
 
 	match current_state:
 		State.IDLE, State.COOLDOWN:
@@ -103,16 +111,20 @@ func update_animation() -> void:
 		State.WINDUP, State.JUMPING:
 			anim.play(&"Attack")
 		State.STUNNED:
-			anim.play(&"Hurt")
+			# TODO: Add Hurt Animation
+			anim.play(&"Idle")
 
-func attacked(amount: int) -> void:
+func _attacked(amount: float, _hitbox: Hitbox) -> void:
 	health -= amount
 	current_state = State.STUNNED
 	
-	await get_tree().create_timer(0.4).timeout
+	print("Current Slime Health: ", health)
 	
 	if health <= 0:
+		#anim.play(&"Death")
 		queue_free()
 		return
+	
+	await get_tree().create_timer(0.4).timeout
 	
 	current_state = State.IDLE

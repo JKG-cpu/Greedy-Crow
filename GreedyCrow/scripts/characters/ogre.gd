@@ -7,22 +7,27 @@ extends CharacterBody2D
 
 enum State { IDLE, CHASE, ATTACK, STUNNED }
 var current_state: State = State.IDLE
-var health: float = 200.0
+var max_health: float = 200.0
+var health: float
 
 var player: Node2D = null
 var can_act: bool = true
 
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var pivot: Node2D = $Pivot
+@onready var anim: AnimatedSprite2D = $Pivot/AnimatedSprite2D
+@onready var hurtbox: Hurtbox = $Pivot/HurtBox
 
 func _ready() -> void:
 	current_state = State.IDLE
+	health = max_health
+	hurtbox.hit_recieved.connect(_attacked)
 	
 	player = get_tree().get_first_node_in_group("Crow")
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if current_state == State.STUNNED or player == null:
 		player = get_tree().get_first_node_in_group("Crow")
-		velocity = Vector2.ZERO
+		velocity.y = get_gravity().y * delta
 		move_and_slide()
 		update_animation()
 		return
@@ -43,8 +48,8 @@ func _physics_process(_delta: float) -> void:
 			velocity = Vector2.ZERO
 		
 		State.CHASE:
-			var direction := global_position.direction_to(player.global_position)
-			velocity = direction * speed
+			var dir_x := signf(player.global_position.x - global_position.x)
+			velocity.x = dir_x * speed
 		
 		State.ATTACK:
 			velocity = Vector2.ZERO
@@ -55,7 +60,10 @@ func _physics_process(_delta: float) -> void:
 
 func update_animation() -> void:
 	if velocity.x != 0:
-		anim.flip_h = velocity.x < 0
+		if velocity.x < 0:
+			pivot.scale.x = -1
+		elif velocity.x > 1:
+			pivot.scale.x = 1
 
 	match current_state:
 		State.IDLE:
@@ -78,14 +86,18 @@ func attack_action() -> void:
 	if current_state == State.ATTACK:
 		current_state = State.IDLE
 
-func attacked(amount: int) -> void:
+func _attacked(amount: float, _hitbox: Hitbox) -> void:
 	health -= amount
-	current_state = State.STUNNED
 	
-	await get_tree().create_timer(0.4).timeout
+	print("Current Ogre Health: ", health)
+	
+	current_state = State.STUNNED
 	
 	if health <= 0:
 		queue_free()
+		#anim.play(&"Death")
 		return
+	
+	await get_tree().create_timer(0.4).timeout
 	
 	current_state = State.IDLE

@@ -2,6 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dxcuk7nq66epo" path="res://assets/images/characters/Ogre/Ogre.png" id="1_7sbh4"]
 [ext_resource type="Script" uid="uid://c1i5722lvj4tu" path="res://scripts/characters/ogre.gd" id="1_25huq"]
+[ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/characters/hitbox.gd" id="3_fxfo6"]
+[ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/characters/hurtbox.gd" id="4_t1yfw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oeb7h"]
+radius = 26.0
+height = 70.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_25huq"]
 atlas = ExtResource("1_7sbh4")
@@ -81,17 +87,42 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oeb7h"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m0h2b"]
+radius = 26.0
+height = 70.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kwduh"]
 radius = 26.0
 height = 70.0
 
 [node name="Ogre" type="CharacterBody2D" unique_id=392901850]
+collision_layer = 0
 script = ExtResource("1_25huq")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=522905604]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767291886]
+shape = SubResource("CapsuleShape2D_oeb7h")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=437201978]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=522905604]
 sprite_frames = SubResource("SpriteFrames_kaqnl")
 animation = &"Walk"
 frame_progress = 0.15430342
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767291886]
-shape = SubResource("CapsuleShape2D_oeb7h")
+[node name="HitBox" type="Area2D" parent="Pivot" unique_id=1214772017]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("3_fxfo6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitBox" unique_id=131986451]
+shape = SubResource("CapsuleShape2D_m0h2b")
+debug_color = Color(0.8029103, 0.1567041, 0.19269165, 0.41960785)
+
+[node name="HurtBox" type="Area2D" parent="Pivot" unique_id=1417339781]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_t1yfw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HurtBox" unique_id=1050639560]
+shape = SubResource("CapsuleShape2D_kwduh")
+debug_color = Color(0.7728715, 0.34634724, 0.71028554, 0.41960785)
