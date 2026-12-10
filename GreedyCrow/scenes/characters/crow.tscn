@@ -1,7 +1,12 @@
-[gd_scene format=3 uid="uid://bh8m8bux1rqb6"]
+[gd_scene format=3 uid="uid://c1y83uhlfekly"]
 
-[ext_resource type="Script" uid="uid://cnft4fh1tx40d" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://cnft4fh1tx40d" path="res://scripts/characters/crow.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://c20eoxhuw40sm" path="res://assets/images/characters/Crow/crow.png" id="2_g2els"]
+[ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/characters/hitbox.gd" id="3_svp7y"]
+[ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/characters/hurtbox.gd" id="4_mybf1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kaqnl"]
+height = 32.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
@@ -77,9 +82,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_smehm")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"Jump",
-"speed": 2.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -88,7 +93,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y4r1p")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_d2wvv")
 }, {
 "duration": 1.0,
@@ -96,7 +101,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Shoot",
-"speed": 2.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -110,16 +115,56 @@ animations = [{
 "speed": 7.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kaqnl"]
-height = 32.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwduh"]
+size = Vector2(20, 4)
 
-[node name="Crow" type="CharacterBody2D" unique_id=1216901156]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kwduh"]
+radius = 8.0
+height = 28.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kaqnl"]
+size = Vector2(9, 4)
+
+[node name="Crow" type="CharacterBody2D" unique_id=1216901156 groups=["Crow"]]
+collision_layer = 0
 script = ExtResource("1_g2els")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=760180463]
-sprite_frames = SubResource("SpriteFrames_uy3nd")
-animation = &"Walk"
-frame_progress = 0.29549727
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1998799338]
 shape = SubResource("CapsuleShape2D_kaqnl")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=778818827]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=760180463]
+sprite_frames = SubResource("SpriteFrames_uy3nd")
+animation = &"Shoot"
+frame = 2
+frame_progress = 0.41716704
+
+[node name="HitBox" type="Area2D" parent="Pivot" unique_id=980625324]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_svp7y")
+damage = 15.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitBox" unique_id=1413459204]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_kwduh")
+debug_color = Color(0.8457827, 0, 0.14328304, 0.41960785)
+
+[node name="HurtBox" type="Area2D" parent="Pivot" unique_id=2121786875]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("4_mybf1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HurtBox" unique_id=1952947549]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_kwduh")
+debug_color = Color(0.81697994, 0.28778428, 0.7239771, 0.41960785)
+
+[node name="Projectile" type="Area2D" parent="Pivot" unique_id=630523864]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Projectile" unique_id=125205190]
+position = Vector2(6, -10)
+shape = SubResource("RectangleShape2D_kaqnl")
+disabled = true
+debug_color = Color(0.71321255, 0.48457992, 1.92523e-07, 0.41960785)

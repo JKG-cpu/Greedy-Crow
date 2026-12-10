@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dugd2r5cfcukp"]
+
+[ext_resource type="Script" uid="uid://ct3y4ic4cdg1k" path="res://scripts/items/projectile.gd" id="1_m3ct3"]
+[ext_resource type="Script" uid="uid://0to7wkokqhjq" path="res://scripts/items/projectile_hitbox.gd" id="2_6cy4k"]
+[ext_resource type="Texture2D" uid="uid://csmd815elgdwy" path="res://assets/images/items/coin.png" id="2_oo15e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kaqnl"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oeb7h"]
+radius = 6.0
+
+[node name="ThrownCoin" type="CharacterBody2D" unique_id=1524019747]
+script = ExtResource("1_m3ct3")
+metadata/_edit_horizontal_guides_ = [9.0]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1107058333]
+shape = SubResource("CircleShape2D_kaqnl")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1814195131]
+
+[node name="Hitbox" type="Area2D" parent="Pivot" unique_id=575477099]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("2_6cy4k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Hitbox" unique_id=811278657]
+shape = SubResource("CircleShape2D_oeb7h")
+debug_color = Color(0.7843085, 0.22023875, 0.19878212, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=370059614]
+texture = ExtResource("2_oo15e")

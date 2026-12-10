@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c51ng2bg1as3s"]
+
+[ext_resource type="Script" uid="uid://c0pwo38dtjs0q" path="res://scripts/items/coin.gd" id="1_byeky"]
+[ext_resource type="Texture2D" uid="uid://csmd815elgdwy" path="res://assets/images/items/coin.png" id="1_fgdtj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kaqnl"]
+radius = 4.1231055
+
+[node name="Coin" type="CharacterBody2D" unique_id=1070466457 groups=["weapon"]]
+script = ExtResource("1_byeky")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=927962032]
+texture = ExtResource("1_fgdtj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1877637994]
+shape = SubResource("CircleShape2D_kaqnl")
+disabled = true
