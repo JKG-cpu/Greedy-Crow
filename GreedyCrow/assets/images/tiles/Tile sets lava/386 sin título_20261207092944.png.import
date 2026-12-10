@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dg83g1f55vyoy"
-path="res://.godot/imported/hatching.png-d22d03a7125f4aa42bb9659316c6b29f.ctex"
+uid="uid://bx37ywslpb8op"
+path="res://.godot/imported/386 sin título_20261207092944.png-1567436d0b952688769f7c38b529701b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/phoenix/hatching.png"
-dest_files=["res://.godot/imported/hatching.png-d22d03a7125f4aa42bb9659316c6b29f.ctex"]
+source_file="res://assets/images/tiles/Tile sets lava/386 sin título_20261207092944.png"
+dest_files=["res://.godot/imported/386 sin título_20261207092944.png-1567436d0b952688769f7c38b529701b.ctex"]
 
 [params]
 

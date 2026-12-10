@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vngahsm2qv1c"
-path="res://.godot/imported/Fenix Attack.png-dff9d384a889636926fc048c2d7672c7.ctex"
+uid="uid://qsntnenmyewc"
+path="res://.godot/imported/Deadslime.png-01ddeafb3bd90a087e31704e9f16132e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/phoenix/Fenix Attack.png"
-dest_files=["res://.godot/imported/Fenix Attack.png-dff9d384a889636926fc048c2d7672c7.ctex"]
+source_file="res://assets/images/characters/Slime/Deadslime.png"
+dest_files=["res://.godot/imported/Deadslime.png-01ddeafb3bd90a087e31704e9f16132e.ctex"]
 
 [params]
 

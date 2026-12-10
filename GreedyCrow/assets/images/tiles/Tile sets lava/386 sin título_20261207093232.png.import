@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cq7vtxgkkt2kf"
-path="res://.godot/imported/animation.png-41d5586759bab863f9d4f8473cc099dc.ctex"
+uid="uid://crgsvd0uj4pxk"
+path="res://.godot/imported/386 sin título_20261207093232.png-e0abb997e4013a6414306138402726f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/phoenix/animation.png"
-dest_files=["res://.godot/imported/animation.png-41d5586759bab863f9d4f8473cc099dc.ctex"]
+source_file="res://assets/images/tiles/Tile sets lava/386 sin título_20261207093232.png"
+dest_files=["res://.godot/imported/386 sin título_20261207093232.png-e0abb997e4013a6414306138402726f2.ctex"]
 
 [params]
 
