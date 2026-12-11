@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c4y35lljswt63" path="res://scripts/settings_menu.gd" id="1_labj1"]
 [ext_resource type="Texture2D" uid="uid://2h17jf82bn66" path="res://assets/images/ui/ui_tile.png" id="1_wswnh"]
 [ext_resource type="FontFile" uid="uid://ckuhp2vmnxa8u" path="res://assets/fonts/PixelifySans-Bold.ttf" id="2_labj1"]
-[ext_resource type="Texture2D" uid="uid://csmd815elgdwy" path="res://assets/images/items/coin.png" id="3_lwwgp"]
+[ext_resource type="Texture2D" uid="uid://yx3hnd0b60xi" path="res://assets/images/ui/sliderball.png" id="4_labj1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_owc20"]
 texture = ExtResource("1_wswnh")
@@ -12,11 +12,8 @@ texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wswnh"]
-load_path = "res://.godot/imported/coin.png-5d00355276251b494073ddf243f780d1.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_labj1"]
-load_path = "res://.godot/imported/coin.png-5d00355276251b494073ddf243f780d1.ctex"
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bgjg7"]
+load_path = "res://.godot/imported/sliderball.png-0a5754d6d359b3480f7070f9050a7be0.ctex"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e01fp"]
 content_margin_top = 3.0
@@ -35,6 +32,63 @@ bg_color = Color(1, 0.52156866, 0.7411765, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_am0tl"]
 bg_color = Color(0.65882355, 0.22745098, 0.44705883, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lwwgp"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bgjg7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_lwwgp")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_48ojb"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n35ux"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_48ojb")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.627451, 0.5019608, 0.627451, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fb6cq"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2ctot"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_fb6cq")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jrqig"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n0fy7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_jrqig")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
 
 [node name="settingsMenu" type="Control" unique_id=630969447]
 process_mode = 3
@@ -112,9 +166,9 @@ clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
-theme_override_icons/grabber = ExtResource("3_lwwgp")
-theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_wswnh")
-theme_override_icons/grabber_disabled = SubResource("CompressedTexture2D_labj1")
+theme_override_icons/grabber = ExtResource("4_labj1")
+theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_bgjg7")
+theme_override_icons/grabber_disabled = ExtResource("4_labj1")
 theme_override_styles/slider = SubResource("StyleBoxFlat_e01fp")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_bgjg7")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_48ojb")
@@ -223,3 +277,21 @@ theme_override_colors/font_color = Color(1, 0.8392157, 0.41960785, 1)
 theme_override_fonts/font = ExtResource("2_labj1")
 theme_override_font_sizes/font_size = 14
 text = "tbd"
+
+[node name="backButton" type="Button" parent="Panel" unique_id=1107310836]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 0
+offset_left = 110.0
+offset_top = 262.0
+offset_right = 270.0
+offset_bottom = 293.0
+theme_override_colors/font_focus_color = Color(1, 0.8392157, 0.41960785, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8392157, 0.41960785, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8392157, 0.41960785, 1)
+theme_override_fonts/font = ExtResource("2_labj1")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_bgjg7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n35ux")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2ctot")
+theme_override_styles/focus = SubResource("StyleBoxTexture_n0fy7")
+text = "BACK"
