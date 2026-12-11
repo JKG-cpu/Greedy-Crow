@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cny0amg4h76j8"
-path="res://.godot/imported/Volcano.png-1f861a2d7106d7fb87493dc693bf38e9.ctex"
+uid="uid://nmm5i3o3tdrk"
+path="res://.godot/imported/Clouds.png-ff6f16ffbafa7e5871252ed73876a9d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tiles/Escenary/Volcano.png"
-dest_files=["res://.godot/imported/Volcano.png-1f861a2d7106d7fb87493dc693bf38e9.ctex"]
+source_file="res://assets/images/background/Clouds.png"
+dest_files=["res://.godot/imported/Clouds.png-ff6f16ffbafa7e5871252ed73876a9d4.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccuhx1ka8tipc"
-path="res://.godot/imported/another tileset in lava.png-3dfe8644e6e247aaea6617b1b4b2fe3b.ctex"
+uid="uid://bkqrs40uxuw0x"
+path="res://.godot/imported/slots.png-b4a6ba1239c35314d62d938eb5a7afc5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tiles/Escenary/another tileset in lava.png"
-dest_files=["res://.godot/imported/another tileset in lava.png-3dfe8644e6e247aaea6617b1b4b2fe3b.ctex"]
+source_file="res://assets/images/items/slots.png"
+dest_files=["res://.godot/imported/slots.png-b4a6ba1239c35314d62d938eb5a7afc5.ctex"]
 
 [params]
 

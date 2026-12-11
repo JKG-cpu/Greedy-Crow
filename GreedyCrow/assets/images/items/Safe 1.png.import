@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwjlmiu0oj5vg"
-path="res://.godot/imported/Lava for the tile set.png-0e1750393f043ba1490f52c217075141.ctex"
+uid="uid://b5ex84r7180hw"
+path="res://.godot/imported/Safe 1.png-ed580a53570d23fbf0c40808f34fba41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tiles/Escenary/Lava for the tile set.png"
-dest_files=["res://.godot/imported/Lava for the tile set.png-0e1750393f043ba1490f52c217075141.ctex"]
+source_file="res://assets/images/items/Safe 1.png"
+dest_files=["res://.godot/imported/Safe 1.png-ed580a53570d23fbf0c40808f34fba41.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bt1xjntmxhvua"
-path="res://.godot/imported/another tileset.png-4d3cf1e7f5a69d77fd8861d17cb76298.ctex"
+uid="uid://ettgamyp372u"
+path="res://.godot/imported/flat_lava_tile2.png-2ebc4f7a7eac587ca739aa1b0116b22f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tiles/Escenary/another tileset.png"
-dest_files=["res://.godot/imported/another tileset.png-4d3cf1e7f5a69d77fd8861d17cb76298.ctex"]
+source_file="res://assets/images/tiles/flat_lava_tile2.png"
+dest_files=["res://.godot/imported/flat_lava_tile2.png-2ebc4f7a7eac587ca739aa1b0116b22f.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://756vq4ytoffe"
-path="res://.godot/imported/394 sin título_20261207092704.png-81491d777592a6b5f775786d0f7a2919.ctex"
+uid="uid://4fab2ay8kvcb"
+path="res://.godot/imported/flat_lava_tile.png-ec99785a35ebb9afd72885fb46df20f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tiles/Tile sets lava/394 sin título_20261207092704.png"
-dest_files=["res://.godot/imported/394 sin título_20261207092704.png-81491d777592a6b5f775786d0f7a2919.ctex"]
+source_file="res://assets/images/tiles/flat_lava_tile.png"
+dest_files=["res://.godot/imported/flat_lava_tile.png-ec99785a35ebb9afd72885fb46df20f0.ctex"]
 
 [params]
 

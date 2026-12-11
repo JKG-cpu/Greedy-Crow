@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cl2cqop7eguvt"]
+
+[ext_resource type="Texture2D" uid="uid://c30j8svrqj3jj" path="res://assets/images/tiles/lava.png" id="1_75sho"]
+[ext_resource type="Script" uid="uid://dd775huo6ebs" path="res://scripts/rising_lava.gd" id="1_htvie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kaqnl"]
+size = Vector2(1900, 219)
+
+[node name="RisingLava" type="Area2D" unique_id=577907667]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_htvie")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=549451793]
+position = Vector2(950, -71.5)
+shape = SubResource("RectangleShape2D_kaqnl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1315803520]
+offset_top = -1.0
+offset_right = 1900.0
+offset_bottom = 39.0
+color = Color(0.89411765, 0.23921569, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1141112036]
+texture_repeat = 2
+position = Vector2(0, -182)
+scale = Vector2(1, 6.993)
+texture = ExtResource("1_75sho")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1900, 26)

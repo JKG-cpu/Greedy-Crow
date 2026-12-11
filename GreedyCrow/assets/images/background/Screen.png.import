@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b606wqu0bx5fd"
-path="res://.godot/imported/Screen.png-07422ce0833cb7ce77d011a5deb65875.ctex"
+uid="uid://bimy61gm2hfsk"
+path="res://.godot/imported/Screen.png-184b29fc1ac1794a947d8b5da516dfe0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tiles/Escenary/Screen.png"
-dest_files=["res://.godot/imported/Screen.png-07422ce0833cb7ce77d011a5deb65875.ctex"]
+source_file="res://assets/images/background/Screen.png"
+dest_files=["res://.godot/imported/Screen.png-184b29fc1ac1794a947d8b5da516dfe0.ctex"]
 
 [params]
 

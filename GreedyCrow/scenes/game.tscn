@@ -1,18 +1,13 @@
 [gd_scene format=3 uid="uid://bkdrnnx2g853c"]
 
 [ext_resource type="Script" uid="uid://0w0g1wqldlco" path="res://scripts/main.gd" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://ds1hftp533ul3" path="res://scenes/characters/ogre.tscn" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://b63gmv6tn1cn5" path="res://scenes/helpers/ground.tscn" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://c1y83uhlfekly" path="res://scenes/characters/crow.tscn" id="3_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://kd3mbvi66d5r" path="res://scenes/characters/slime.tscn" id="4_lbhrr"]
 
 [node name="Node2D" type="Node2D" unique_id=2128438920]
 script = ExtResource("1_o5qli")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=769933994]
-
-[node name="Ogre" parent="." unique_id=392901850 instance=ExtResource("2_iywne")]
-position = Vector2(113, -35)
 
 [node name="Ground" parent="." unique_id=1862273139 instance=ExtResource("3_lbhrr")]
 position = Vector2(0, 75)
@@ -21,6 +16,3 @@ position = Vector2(0, 75)
 position = Vector2(-189, -1)
 
 [node name="Camera2D" type="Camera2D" parent="Crow" unique_id=985446921]
-
-[node name="Slime" parent="." unique_id=193212492 instance=ExtResource("4_lbhrr")]
-position = Vector2(191, -7)
