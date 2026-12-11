@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dwoo5eg2147i6" path="res://assets/images/ui/Main menu.png" id="2_x2yvf"]
 [ext_resource type="FontFile" uid="uid://ckuhp2vmnxa8u" path="res://assets/fonts/PixelifySans-Bold.ttf" id="3_uhagc"]
 [ext_resource type="Texture2D" uid="uid://2h17jf82bn66" path="res://assets/images/ui/ui_tile.png" id="4_btxxm"]
+[ext_resource type="PackedScene" uid="uid://b4goqhu5wwili" path="res://scenes/ui/settings_menu.tscn" id="5_x2yvf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e01fp"]
 content_margin_left = 4.0
@@ -148,5 +149,16 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_bqqt6")
 theme_override_styles/focus = SubResource("StyleBoxTexture_wu84c")
 text = "QUIT"
 
+[node name="settingsMenu" parent="." unique_id=630969447 instance=ExtResource("5_x2yvf")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
 [connection signal="pressed" from="menu_buttons/playButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="menu_buttons/settingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="menu_buttons/quitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="back_pressed" from="settingsMenu" to="." method="_on_settings_menu_back_pressed"]

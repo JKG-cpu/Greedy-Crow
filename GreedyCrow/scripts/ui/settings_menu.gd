@@ -2,10 +2,10 @@ extends Control
 
 signal back_pressed
 
-@onready var volume_slider: HSlider = $Panel/Content/VolumeRow/VolumeSlider
-@onready var value_label: Label = $Panel/Content/VolumeRow/ValueLabel
-@onready var fullscreen_toggle: CheckButton = $Panel/Content/FullscreenRow/FullscreenToggle
-@onready var back_button: Button = $Panel/BackButton
+@onready var volume_slider: HSlider = $Panel/Content/volumerow/volumeSlider
+@onready var value_label: Label = $Panel/Content/volumerow/valueLabel
+@onready var fullscreen_toggle: CheckButton = $Panel/Content/fullscreenRow/fullscreenToggle
+@onready var back_button: Button = $Panel/backButton
 
 
 func _ready() -> void:
@@ -21,7 +21,6 @@ func open() -> void:
 
 	show()
 	volume_slider.grab_focus()
-
 
 func _on_volume_changed(value: float) -> void:
 	SettingsManager.set_volume(value)

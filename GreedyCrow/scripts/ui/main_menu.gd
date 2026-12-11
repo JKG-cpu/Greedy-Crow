@@ -20,3 +20,15 @@ func _on_play_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
+	
+
+
+
+func _on_settings_button_pressed() -> void:
+	$menu_buttons.hide()
+	$settingsMenu.open()
+
+
+func _on_settings_menu_back_pressed() -> void:
+	$menu_buttons.show()
+	$menu_buttons/settingsButton.grab_focus()
