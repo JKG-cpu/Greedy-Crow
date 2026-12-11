@@ -19,7 +19,7 @@ config/icon="res://assets/images/icon.svg"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/stretch/scale=2.0
+window/stretch/scale=1.81
 
 [editor_plugins]
 
