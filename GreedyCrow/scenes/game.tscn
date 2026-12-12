@@ -107,6 +107,8 @@ size = Vector2(22, 27)
 
 [node name="Node2D" type="Node2D" unique_id=2128438920]
 script = ExtResource("1_o5qli")
+chunk_width = 96
+chunk_height = 200
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=769933994]
 
@@ -129,7 +131,7 @@ shape = SubResource("WorldBoundaryShape2D_m0h2b")
 [node name="Spawn" type="Area2D" parent="." unique_id=873947394]
 
 [node name="Player" type="CollisionShape2D" parent="Spawn" unique_id=663811852]
-position = Vector2(552, -27)
+position = Vector2(768, -27)
 shape = SubResource("RectangleShape2D_kwduh")
 
 [node name="Chunk" type="CollisionShape2D" parent="Spawn" unique_id=1583189853]

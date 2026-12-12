@@ -97,5 +97,6 @@ sources/0 = SubResource("TileSetAtlasSource_suin4")
 [node name="MapChunk" type="TileMapLayer" unique_id=2063265533]
 tile_set = SubResource("TileSet_kwduh")
 script = ExtResource("1_prcgp")
+maximum_platform_width = 7
 
 [node name="Entities" type="Node2D" parent="." unique_id=255765724]
