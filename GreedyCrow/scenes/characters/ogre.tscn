@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dxcuk7nq66epo" path="res://assets/images/characters/Ogre/Ogre.png" id="1_7sbh4"]
 [ext_resource type="Script" uid="uid://c1i5722lvj4tu" path="res://scripts/characters/ogre.gd" id="1_25huq"]
 [ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/items/hitbox.gd" id="3_fxfo6"]
+[ext_resource type="Texture2D" uid="uid://dnvxmvjb35tks" path="res://assets/images/characters/Ogre/Death.png" id="3_t1yfw"]
 [ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/items/hurtbox.gd" id="4_t1yfw"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oeb7h"]
@@ -20,6 +21,10 @@ region = Rect2(69, 138, 69, 69)
 [sub_resource type="AtlasTexture" id="AtlasTexture_fxfo6"]
 atlas = ExtResource("1_7sbh4")
 region = Rect2(138, 138, 69, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_540qj"]
+atlas = ExtResource("3_t1yfw")
+region = Rect2(0, 0, 82, 41)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1yfw"]
 atlas = ExtResource("1_7sbh4")
@@ -51,6 +56,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_540qj")
+}],
+"loop": 1,
+"name": &"Death",
 "speed": 5.0
 }, {
 "frames": [{
@@ -106,8 +119,7 @@ shape = SubResource("CapsuleShape2D_oeb7h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=522905604]
 sprite_frames = SubResource("SpriteFrames_kaqnl")
-animation = &"Walk"
-frame_progress = 0.15430342
+animation = &"Death"
 
 [node name="HitBox" type="Area2D" parent="Pivot" unique_id=1214772017]
 collision_layer = 0

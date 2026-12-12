@@ -71,10 +71,13 @@ func _physics_process(delta: float) -> void:
 func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 	health -= dmg
 	
-	# INFO: Restart game signal needs to be sent
+	# TODO: Restart game signal needs to be sent
 	if health <= 0:
 		player_dead.emit()
-		#anim.play(&"Death")
+		anim.play(&"Death")
+		
+		await get_tree().create_timer(10.0).timeout
+		
 		queue_free()
 
 

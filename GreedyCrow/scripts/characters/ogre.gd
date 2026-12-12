@@ -97,8 +97,9 @@ func _attacked(amount: float, _hitbox: Hitbox) -> void:
 	current_state = State.STUNNED
 	
 	if health <= 0:
+		anim.play(&"Death")
+		await get_tree().create_timer(5.0).timeout
 		queue_free()
-		#anim.play(&"Death")
 		return
 	
 	await get_tree().create_timer(0.4).timeout
