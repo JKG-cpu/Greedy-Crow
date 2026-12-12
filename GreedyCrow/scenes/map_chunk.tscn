@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bt6u65kul3e5r"]
 
 [ext_resource type="Texture2D" uid="uid://c0hl8nph0gu88" path="res://assets/images/tiles/stage1_tiles.png" id="1_hkl5p"]
-[ext_resource type="Script" uid="uid://cv8akwwriluy4" path="res://scripts/map_chunk.gd" id="1_prcgp"]
+[ext_resource type="Script" uid="uid://cv8akwwriluy4" path="res://scripts/ui/map_chunk.gd" id="1_prcgp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_suin4"]
 resource_name = "Stage 1 TileSet"
