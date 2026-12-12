@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://ixvmwc3seutf" path="res://assets/images/characters/Slime/Slime.png" id="1_dm4hg"]
 [ext_resource type="Script" uid="uid://cw1lnqjobnt6k" path="res://scripts/characters/slime.gd" id="1_v1yb0"]
-[ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/characters/hitbox.gd" id="3_gh1sf"]
-[ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/characters/hurtbox.gd" id="4_72r5k"]
+[ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/items/hitbox.gd" id="3_gh1sf"]
+[ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/items/hurtbox.gd" id="4_72r5k"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qs2n0"]
 radius = 11.0

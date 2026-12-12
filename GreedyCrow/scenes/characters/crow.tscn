@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cnft4fh1tx40d" path="res://scripts/characters/crow.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://c20eoxhuw40sm" path="res://assets/images/characters/Crow/crow.png" id="2_g2els"]
-[ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/characters/hitbox.gd" id="3_svp7y"]
-[ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/characters/hurtbox.gd" id="4_mybf1"]
+[ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/items/hitbox.gd" id="3_svp7y"]
+[ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/items/hurtbox.gd" id="4_mybf1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kaqnl"]
 height = 32.0
