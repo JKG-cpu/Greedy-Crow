@@ -26,3 +26,5 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pickupArea" unique_id=2145440126]
 shape = SubResource("CircleShape2D_e01fp")
+
+[connection signal="area_entered" from="pickupArea" to="." method="_on_pickup_area_area_entered"]
