@@ -6,6 +6,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_kaqnl"]
 radius = 4.1231055
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_e01fp"]
+radius = 4.0
+
 [node name="Coin" type="CharacterBody2D" unique_id=1070466457 groups=["weapon"]]
 collision_mask = 8
 script = ExtResource("1_byeky")
@@ -16,3 +19,10 @@ texture = ExtResource("1_fgdtj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1877637994]
 shape = SubResource("CircleShape2D_kaqnl")
 disabled = true
+
+[node name="pickupArea" type="Area2D" parent="." unique_id=1452060604]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pickupArea" unique_id=2145440126]
+shape = SubResource("CircleShape2D_e01fp")
