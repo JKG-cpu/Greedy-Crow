@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://d4bix1vpnuytf"]
+
+[ext_resource type="Script" uid="uid://cr3fktoitk3ka" path="res://scripts/hud.gd" id="1_5ysmq"]
+[ext_resource type="FontFile" uid="uid://bl4ajo3vf1fxq" path="res://assets/fonts/PixelifySans-Regular.ttf" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://csmd815elgdwy" path="res://assets/images/items/coin.png" id="2_5ysmq"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6fi6k"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uo2fv"]
+texture = SubResource("CompressedTexture2D_6fi6k")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e01fp"]
+bg_color = Color(0.20784314, 0.043137256, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uy3nd"]
+bg_color = Color(1, 0.26666668, 0.6156863, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_047uy"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5pdws"]
+texture = SubResource("CompressedTexture2D_047uy")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hd3ao"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0i1j5"]
+texture = SubResource("CompressedTexture2D_hd3ao")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[node name="HUD" type="CanvasLayer" unique_id=286229523]
+process_mode = 3
+layer = 5
+script = ExtResource("1_5ysmq")
+
+[node name="Control" type="Control" parent="." unique_id=1828772823]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="healthPanel" type="Panel" parent="Control" unique_id=1657463578]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 180.0
+offset_bottom = 44.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_uo2fv")
+
+[node name="healthLabel" type="Label" parent="Control/healthPanel" unique_id=1698500408]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 42.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("1_oo0fn")
+theme_override_font_sizes/font_size = 16
+text = "HP"
+
+[node name="healthBar" type="ProgressBar" parent="Control/healthPanel" unique_id=2113849720]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 4.0
+offset_right = 159.0
+offset_bottom = 31.0
+theme_override_styles/background = SubResource("StyleBoxFlat_e01fp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uy3nd")
+value = 100.0
+show_percentage = false
+
+[node name="HeightPanel" type="Panel" parent="Control" unique_id=1569912559]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 10.0
+offset_right = 56.0
+offset_bottom = 44.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5pdws")
+
+[node name="Title" type="Label" parent="Control/HeightPanel" unique_id=1184718492]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 113.0
+offset_bottom = 22.0
+text = "HEIGHT"
+horizontal_alignment = 1
+
+[node name="heightLabel" type="Label" parent="Control/HeightPanel" unique_id=1363345030]
+layout_mode = 0
+offset_top = 15.0
+offset_right = 112.0
+offset_bottom = 38.0
+text = "0 TILES"
+horizontal_alignment = 1
+
+[node name="coinPanel" type="Panel" parent="Control" unique_id=277115306]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -144.0
+offset_top = 10.0
+offset_right = -56.0
+offset_bottom = 44.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0i1j5")
+
+[node name="coinIcon" type="TextureRect" parent="Control/coinPanel" unique_id=947518371]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 24.0
+offset_bottom = 25.0
+texture = ExtResource("2_5ysmq")
+
+[node name="coinLabel" type="Label" parent="Control/coinPanel" unique_id=815530134]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 5.0
+offset_right = 72.0
+offset_bottom = 28.0
+text = "0/100"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=1541164066]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -44.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 44.0

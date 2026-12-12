@@ -9,6 +9,8 @@ var max_health: float = 100.0
 var health: float
 var has_jumped: bool = false
 var can_act: bool = true
+var coins: int = 0
+signal coin_collected(total: int)
 
 @onready var anim: AnimatedSprite2D = $Pivot/AnimatedSprite2D
 @onready var pivot: Node2D = $Pivot
@@ -77,7 +79,7 @@ func _physics_process(delta: float) -> void:
 func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 	health -= dmg
 	
-	# TODO: Restart game signal needs to be sent
+	
 	if health <= 0:
 		can_act = false
 		player_dead.emit()
@@ -97,3 +99,10 @@ func shoot() -> void:
 	var projectile := projectile_scene.instantiate()
 	get_tree().current_scene.add_child(projectile)
 	projectile.launch(spawn_pos, aim_dir)
+	
+	
+func collect_coin() -> void:
+	if not can_act:
+		return
+	coins += 1
+	coin_collected.emit(coins)
