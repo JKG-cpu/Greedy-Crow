@@ -4,7 +4,7 @@ extends CharacterBody2D
 signal player_dead
 
 @export var speed: float = 250.0
-@export var jump: float = 450.0
+@export var jump: float = 550.0
 var max_health: float = 100.0
 var health: float
 var has_jumped: bool = false

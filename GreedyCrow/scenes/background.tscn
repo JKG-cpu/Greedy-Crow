@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://b051a0pu5q0g"]
+
+[ext_resource type="Script" uid="uid://dte5e8ukvu00i" path="res://scripts/background.gd" id="1_wax1t"]
+[ext_resource type="Texture2D" uid="uid://bimy61gm2hfsk" path="res://assets/images/background/Screen.png" id="1_wisxt"]
+[ext_resource type="Texture2D" uid="uid://b1o2w7u0c1iw6" path="res://assets/images/background/mountains.png" id="2_wax1t"]
+[ext_resource type="Texture2D" uid="uid://cvtw3u7bvqs08" path="res://assets/images/background/Volcano.png" id="3_1tmhi"]
+[ext_resource type="Texture2D" uid="uid://bmsscotsldfmg" path="res://assets/images/background/Walls.png" id="4_l5f8m"]
+[ext_resource type="Texture2D" uid="uid://nmm5i3o3tdrk" path="res://assets/images/background/Clouds.png" id="5_6vm3t"]
+
+[node name="BackgroundLayer" type="CanvasLayer" unique_id=1522089561]
+layer = -1
+
+[node name="Control" type="Control" parent="." unique_id=697955089]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_wax1t")
+
+[node name="sky" type="TextureRect" parent="Control" unique_id=1865639757]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_wisxt")
+expand_mode = 1
+
+[node name="mountains" type="TextureRect" parent="Control" unique_id=813931501]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("2_wax1t")
+expand_mode = 1
+
+[node name="volcano" type="TextureRect" parent="Control" unique_id=816862039]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("3_1tmhi")
+expand_mode = 1
+
+[node name="walls" type="TextureRect" parent="Control" unique_id=627867343]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("4_l5f8m")
+expand_mode = 1
+
+[node name="clouds" type="TextureRect" parent="Control" unique_id=1779670838]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("5_6vm3t")
+expand_mode = 1
+
+[node name="tint" type="ColorRect" parent="Control" unique_id=1769118774]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://0w0g1wqldlco" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://c0hl8nph0gu88" path="res://assets/images/tiles/stage1_tiles.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://d23p4dd6dxasi" path="res://scenes/helpers/debug_camera.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://b051a0pu5q0g" path="res://scenes/background.tscn" id="4_lbhrr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 resource_name = "Stage 1 TileSet"
@@ -137,3 +138,5 @@ shape = SubResource("RectangleShape2D_m0h2b")
 
 [node name="DebugCamera" parent="." unique_id=529139823 instance=ExtResource("3_lnu2h")]
 enabled = false
+
+[node name="BackgroundLayer" parent="." unique_id=1522089561 instance=ExtResource("4_lbhrr")]
