@@ -7,6 +7,7 @@
 radius = 4.1231055
 
 [node name="Coin" type="CharacterBody2D" unique_id=1070466457 groups=["weapon"]]
+collision_mask = 8
 script = ExtResource("1_byeky")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=927962032]

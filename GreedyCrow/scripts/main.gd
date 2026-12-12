@@ -13,13 +13,16 @@ const MAP_CHUNK_SCENE: PackedScene = preload("res://scenes/map_chunk.tscn")
 const LAVA_SCENE: PackedScene = preload("res://scenes/rising_lava.tscn")
 const PLAYER_SCENE: PackedScene = preload("res://scenes/characters/crow.tscn")
 
-@export var chunk_width: int = 800 # X Map Size
-@export var chunk_height: int = 250 # Y Map Size
+@export var chunk_width: int = 200 # X Map Size
+@export var chunk_height: int = 300 # Y Map Size
 
+@onready var left_barrier: CollisionShape2D = $Barriers/Left
+@onready var right_barrier: CollisionShape2D = $Barriers/Right
 @onready var player_spawn: CollisionShape2D = $Spawn/Player
 @onready var chunk_spawn: CollisionShape2D = $Spawn/Chunk
+@onready var ground: TileMapLayer = $Ground
 
-var highest_y_pixel: float = 0.0
+var highest_y_pixel: float = -20.0
 
 func _ready() -> void:
 	spawn_next_chunk()
@@ -27,6 +30,10 @@ func _ready() -> void:
 	spawn_player()
 	
 func spawn_next_chunk() -> TileMapLayer:
+	# Ground
+	generate_ground()
+	
+	# Map
 	var new_chunk: MapChunk = MAP_CHUNK_SCENE.instantiate()
 	new_chunk.global_position = chunk_spawn.global_position
 	add_child(new_chunk)
@@ -42,10 +49,64 @@ func spawn_next_chunk() -> TileMapLayer:
 
 	return layer
 
+func generate_ground() -> void:
+	ground.clear()
+
+	var ground_width := chunk_width
+	var ground_height := 2
+
+	for x in range(ground_width):
+		for y in range(ground_height):
+			var atlas_x := 1
+
+			if x == 0:
+				atlas_x = 0
+			elif x == ground_width - 1:
+				atlas_x = 2
+
+			var atlas_y := 1 if y == 0 else 2
+
+			ground.set_cell(
+				Vector2i(x, y),
+				0,
+				Vector2i(atlas_x, atlas_y)
+			)
+	
+	position_barriers()
+
+func position_barriers() -> void:
+	var tile_size := ground.tile_set.tile_size
+	var map_width := chunk_width * tile_size.x
+
+	var left_shape := WorldBoundaryShape2D.new()
+	left_shape.normal = Vector2.UP
+	left_shape.distance = 0
+	left_barrier.shape = left_shape
+
+	var right_shape := WorldBoundaryShape2D.new()
+	right_shape.normal = Vector2.UP
+	right_shape.distance = 0
+	right_barrier.shape = right_shape
+
+	left_barrier.rotation_degrees = 90
+	right_barrier.rotation_degrees = 270
+
+	left_barrier.position = Vector2(0, 0)
+	right_barrier.position = Vector2(map_width, 0)
+	
+	left_barrier.disabled = false
+	right_barrier.disabled = false
+
 func start_lava() -> void:
-	var lava_scene = LAVA_SCENE.instantiate()
+	var tile_size := ground.tile_set.tile_size
+	var map_width := chunk_width * tile_size.x
+	var lava_height := 1000.0
+
+	var lava_scene := LAVA_SCENE.instantiate()
 	lava_scene.global_position = Vector2(chunk_spawn.global_position.x, chunk_spawn.global_position.y + 500)
 	add_child(lava_scene)
+	lava_scene.set_lava_size(map_width, lava_height)
+
 
 func spawn_player() -> void:
 	var player_scene := PLAYER_SCENE.instantiate()

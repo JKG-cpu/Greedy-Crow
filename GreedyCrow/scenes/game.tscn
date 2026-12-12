@@ -1,7 +1,8 @@
-[gd_scene format=4 uid="uid://bkdrnnx2g853c"]
+[gd_scene format=3 uid="uid://bkdrnnx2g853c"]
 
 [ext_resource type="Script" uid="uid://0w0g1wqldlco" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://c0hl8nph0gu88" path="res://assets/images/tiles/stage1_tiles.png" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://d23p4dd6dxasi" path="res://scenes/helpers/debug_camera.tscn" id="3_lnu2h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 resource_name = "Stage 1 TileSet"
@@ -10,6 +11,7 @@ texture = ExtResource("2_yqjtg")
 0:1/0/terrain_set = 0
 0:1/0/terrain = 0
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -5, 8, -5, 8, 8, -6, 8)
+0:1/0/physics_layer_0/polygon_0/one_way = true
 0:1/0/terrains_peering_bit/right_side = 0
 0:1/0/terrains_peering_bit/bottom_right_corner = 0
 0:1/0/terrains_peering_bit/bottom_side = 0
@@ -22,6 +24,7 @@ texture = ExtResource("2_yqjtg")
 1:1/0/terrain_set = 0
 1:1/0/terrain = 0
 1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+1:1/0/physics_layer_0/polygon_0/one_way = true
 1:1/0/terrains_peering_bit/right_side = 0
 1:1/0/terrains_peering_bit/bottom_right_corner = 0
 1:1/0/terrains_peering_bit/bottom_side = 0
@@ -34,6 +37,7 @@ texture = ExtResource("2_yqjtg")
 2:1/0/terrain_set = 0
 2:1/0/terrain = 0
 2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 6, -5, 5.5, 8, -8, 8)
+2:1/0/physics_layer_0/polygon_0/one_way = true
 2:1/0/terrains_peering_bit/right_side = 1
 2:1/0/terrains_peering_bit/bottom_right_corner = 1
 2:1/0/terrains_peering_bit/bottom_side = 0
@@ -46,6 +50,7 @@ texture = ExtResource("2_yqjtg")
 2:2/0/terrain_set = 0
 2:2/0/terrain = 1
 2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -1.9304085, 1.686636, -0.08253765, -8, 2.957899, -8, -8)
+2:2/0/physics_layer_0/polygon_0/one_way = true
 2:2/0/terrains_peering_bit/right_side = 1
 2:2/0/terrains_peering_bit/bottom_right_corner = 1
 2:2/0/terrains_peering_bit/bottom_side = 1
@@ -58,6 +63,7 @@ texture = ExtResource("2_yqjtg")
 1:2/0/terrain_set = 0
 1:2/0/terrain = 0
 1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 2.8369722, 0.14165688, 8, -8, 2.957899, -8, -8)
+1:2/0/physics_layer_0/polygon_0/one_way = true
 1:2/0/terrains_peering_bit/right_side = 0
 1:2/0/terrains_peering_bit/bottom_right_corner = 1
 1:2/0/terrains_peering_bit/bottom_side = 1
@@ -70,6 +76,7 @@ texture = ExtResource("2_yqjtg")
 0:2/0/terrain_set = 0
 0:2/0/terrain = 1
 0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.4278946, -8, 8, -8, 8, 2.4541025, 1.2861013, 8, -8, 8, -8, 2.0978518, -2.7357016, -0.9809909)
+0:2/0/physics_layer_0/polygon_0/one_way = true
 0:2/0/terrains_peering_bit/right_side = 0
 0:2/0/terrains_peering_bit/bottom_right_corner = 1
 0:2/0/terrains_peering_bit/bottom_side = 1
@@ -103,10 +110,10 @@ script = ExtResource("1_o5qli")
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=769933994]
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=949731854]
-tile_map_data = PackedByteArray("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")
 tile_set = SubResource("TileSet_lnu2h")
 
 [node name="Barriers" type="Area2D" parent="." unique_id=382036691]
+collision_mask = 31
 
 [node name="Left" type="CollisionShape2D" parent="Barriers" unique_id=739507640]
 position = Vector2(126, -2)
@@ -125,5 +132,7 @@ position = Vector2(552, -27)
 shape = SubResource("RectangleShape2D_kwduh")
 
 [node name="Chunk" type="CollisionShape2D" parent="Spawn" unique_id=1583189853]
-position = Vector2(143, -31)
+position = Vector2(135, -34)
 shape = SubResource("RectangleShape2D_m0h2b")
+
+[node name="DebugCamera" parent="." unique_id=529139823 instance=ExtResource("3_lnu2h")]

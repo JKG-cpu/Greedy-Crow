@@ -8,6 +8,7 @@ signal player_dead
 var max_health: float = 100.0
 var health: float
 var has_jumped: bool = false
+var can_act: bool = true
 
 @onready var anim: AnimatedSprite2D = $Pivot/AnimatedSprite2D
 @onready var pivot: Node2D = $Pivot
@@ -28,6 +29,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+
+	if not can_act:
+		velocity.x = 0.0
+		move_and_slide()
+		return
 
 	if Input.is_action_just_pressed("player_jump") and is_on_floor():
 		velocity.y = -jump
@@ -73,6 +79,7 @@ func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 	
 	# TODO: Restart game signal needs to be sent
 	if health <= 0:
+		can_act = false
 		player_dead.emit()
 		anim.play(&"Death")
 		
