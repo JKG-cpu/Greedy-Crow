@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://b7wevy7swkt7r"]
+
+[ext_resource type="Script" uid="uid://da7parm31p14r" path="res://scripts/ui/credits_menu.gd" id="1_5uo15"]
+[ext_resource type="Texture2D" uid="uid://2h17jf82bn66" path="res://assets/images/ui/ui_tile.png" id="2_eju1t"]
+[ext_resource type="FontFile" uid="uid://dytlpanaydt2i" path="res://assets/fonts/PixelifySans-SemiBold.ttf" id="3_0hdyb"]
+[ext_resource type="FontFile" uid="uid://ckuhp2vmnxa8u" path="res://assets/fonts/PixelifySans-Bold.ttf" id="3_iy7ph"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_owc20"]
+texture = ExtResource("2_eju1t")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lwwgp"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bgjg7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_lwwgp")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_48ojb"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n35ux"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_48ojb")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.627451, 0.5019608, 0.627451, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fb6cq"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2ctot"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_fb6cq")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jrqig"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n0fy7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_jrqig")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[node name="creditsMenu" type="Control" unique_id=630969447]
+process_mode = 3
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5uo15")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=1755929603]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08627451, 0.03529412, 0.18039216, 0.6)
+
+[node name="Panel" type="Panel" parent="." unique_id=27237294]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -150.0
+offset_right = 190.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_owc20")
+
+[node name="title" type="Label" parent="Panel" unique_id=1266156253]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 380.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.5568628, 0.7294118, 1)
+theme_override_colors/font_outline_color = Color(0.22352941, 0.043137256, 0.1882353, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_iy7ph")
+theme_override_font_sizes/font_size = 30
+text = "CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="backButton" type="Button" parent="Panel" unique_id=1107310836]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 0
+offset_left = 110.0
+offset_top = 262.0
+offset_right = 270.0
+offset_bottom = 293.0
+theme_override_colors/font_focus_color = Color(1, 0.8392157, 0.41960785, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8392157, 0.41960785, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8392157, 0.41960785, 1)
+theme_override_fonts/font = ExtResource("3_iy7ph")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_bgjg7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n35ux")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2ctot")
+theme_override_styles/focus = SubResource("StyleBoxTexture_n0fy7")
+text = "BACK"
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=562967397]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -100.0
+offset_right = 170.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="teamTitle" type="Label" parent="Content" unique_id=224105932]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.7058824, 0.8156863, 1)
+theme_override_fonts/font = ExtResource("3_iy7ph")
+theme_override_font_sizes/font_size = 18
+text = "THE DEVELOPMENT TEAM"
+horizontal_alignment = 1
+
+[node name="JK" type="VBoxContainer" parent="Content" unique_id=1800879060]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="JK" type="Label" parent="Content/JK" unique_id=78157302]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0hdyb")
+theme_override_font_sizes/font_size = 22
+text = "JK"
+horizontal_alignment = 1
+
+[node name="Artwork" type="Label" parent="Content/JK" unique_id=2101555650]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0hdyb")
+theme_override_font_sizes/font_size = 14
+text = "Level Design & Programming"
+horizontal_alignment = 1
+
+[node name="Pixie-Link" type="VBoxContainer" parent="Content" unique_id=1572587210]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PIXIELINK" type="Label" parent="Content/Pixie-Link" unique_id=1394179676]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0hdyb")
+theme_override_font_sizes/font_size = 22
+text = "Pixie Link"
+horizontal_alignment = 1
+
+[node name="Artwork" type="Label" parent="Content/Pixie-Link" unique_id=1401936627]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0hdyb")
+theme_override_font_sizes/font_size = 14
+text = "Artwork"
+horizontal_alignment = 1
+
+[node name="Jaf" type="VBoxContainer" parent="Content" unique_id=755909122]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Jaf" type="Label" parent="Content/Jaf" unique_id=753283565]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0hdyb")
+theme_override_font_sizes/font_size = 22
+text = "Jafer"
+horizontal_alignment = 1
+
+[node name="Artwork" type="Label" parent="Content/Jaf" unique_id=596436497]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0hdyb")
+theme_override_font_sizes/font_size = 14
+text = "UI & Player development"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Panel/backButton" to="." method="_on_back_button_pressed"]
