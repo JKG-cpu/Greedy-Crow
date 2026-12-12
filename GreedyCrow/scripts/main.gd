@@ -110,11 +110,11 @@ func start_lava() -> void:
 
 func spawn_player() -> void:
 	var player_scene := PLAYER_SCENE.instantiate()
-	
 	player_scene.global_position = player_spawn.global_position
-	
 	add_child(player_scene)
-	
-	var camera = Camera2D.new()
-	
+	var camera := Camera2D.new()
+	camera.zoom = Vector2(0.55, 0.55)
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 5.0
 	player_scene.add_child(camera)
+	camera.make_current()
