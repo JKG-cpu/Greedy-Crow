@@ -8,7 +8,6 @@ func _ready() -> void:
 func _on_pickup_area_entered(area: Area2D) -> void:
 	if collected:
 		return
-	# Actual scene hierarchy: Crow/Pivot/HurtBox
 	var crow := area.get_parent().get_parent()
 	if not crow.is_in_group("Crow") or not crow.has_method("collect_coin"):
 		return

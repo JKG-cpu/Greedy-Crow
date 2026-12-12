@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d23p4dd6dxasi" path="res://scenes/helpers/debug_camera.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://b051a0pu5q0g" path="res://scenes/background.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://d4bix1vpnuytf" path="res://scenes/hud.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://cafur06kmtmug" path="res://scenes/ui/pause_menu.tscn" id="6_p57ef"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 resource_name = "Stage 1 TileSet"
@@ -145,3 +146,19 @@ enabled = false
 [node name="BackgroundLayer" parent="." unique_id=1522089561 instance=ExtResource("4_lbhrr")]
 
 [node name="HUD" parent="." unique_id=286229523 instance=ExtResource("5_iywne")]
+
+[node name="pauseLayer" type="CanvasLayer" parent="." unique_id=631411711]
+layer = 10
+
+[node name="overlay" type="Control" parent="pauseLayer" unique_id=1591168514]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="pauseMenu" parent="pauseLayer/overlay" unique_id=630969447 instance=ExtResource("6_p57ef")]
+visible = false
+layout_mode = 1
