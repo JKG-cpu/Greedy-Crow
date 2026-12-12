@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://v6oa24u22807"]
+
+[ext_resource type="Script" uid="uid://cgv8o1du6ljsl" path="res://scripts/characters/phoenix_attack.gd" id="1_p878g"]
+[ext_resource type="Texture2D" uid="uid://b2obts0etys7d" path="res://assets/images/characters/Phoenix/attack.png" id="2_ecrt0"]
+[ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/items/hitbox.gd" id="3_ecrt0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwduh"]
+size = Vector2(16, 45)
+
+[node name="PhoenixAttack" type="Node2D" unique_id=1030236207]
+script = ExtResource("1_p878g")
+
+[node name="Beam" type="Sprite2D" parent="." unique_id=119097049]
+texture_repeat = 2
+position = Vector2(0, -22)
+texture = ExtResource("2_ecrt0")
+region_enabled = true
+region_rect = Rect2(0, 0, 15, 16)
+
+[node name="Blast" type="Sprite2D" parent="." unique_id=855075892]
+texture = ExtResource("2_ecrt0")
+region_enabled = true
+region_rect = Rect2(0, 16, 15, 29)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1742268349]
+script = ExtResource("3_ecrt0")
+damage = 20.0
+metadata/_custom_type_script = "uid://xjxo8e6l8nen"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1237703104]
+position = Vector2(0, -7.5)
+shape = SubResource("RectangleShape2D_kwduh")

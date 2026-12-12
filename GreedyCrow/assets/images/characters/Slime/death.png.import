@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnvxmvjb35tks"
-path="res://.godot/imported/Deadogre.png-ae62a3c44a5e28fce229fbaafb514df8.ctex"
+uid="uid://qsntnenmyewc"
+path="res://.godot/imported/death.png-1448a9140ae1624cebe18357d17180b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/Ogre/Deadogre.png"
-dest_files=["res://.godot/imported/Deadogre.png-ae62a3c44a5e28fce229fbaafb514df8.ctex"]
+source_file="res://assets/images/characters/Slime/death.png"
+dest_files=["res://.godot/imported/death.png-1448a9140ae1624cebe18357d17180b6.ctex"]
 
 [params]
 

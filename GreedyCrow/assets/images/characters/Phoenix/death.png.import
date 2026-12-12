@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2obts0etys7d"
-path="res://.godot/imported/Fenix Attack.png-ea86ea131d5e985a4164d8808b763c65.ctex"
+uid="uid://b8ggc1t0n4hwi"
+path="res://.godot/imported/death.png-2561ec7997bad92e68198158884fb50e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/Phoenix/Fenix Attack.png"
-dest_files=["res://.godot/imported/Fenix Attack.png-ea86ea131d5e985a4164d8808b763c65.ctex"]
+source_file="res://assets/images/characters/Phoenix/death.png"
+dest_files=["res://.godot/imported/death.png-2561ec7997bad92e68198158884fb50e.ctex"]
 
 [params]
 
