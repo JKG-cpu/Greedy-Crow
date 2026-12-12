@@ -113,8 +113,9 @@ func spawn_player() -> void:
 	player_scene.global_position = player_spawn.global_position
 	add_child(player_scene)
 	var camera := Camera2D.new()
-	camera.zoom = Vector2(0.55, 0.55)
+	camera.zoom = Vector2(0.65, 0.65)
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 5.0
 	player_scene.add_child(camera)
 	camera.make_current()
+	camera.reset_smoothing()
