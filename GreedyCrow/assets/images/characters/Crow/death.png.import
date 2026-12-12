@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddxctl75vikmh"
-path="res://.godot/imported/413 sin título_20261207184055.png-99a2d9a0ad9de7f66f96a1d720c222ad.ctex"
+uid="uid://3c8k1ph5o0dm"
+path="res://.godot/imported/death.png-5f64cf44b1d7f6e246ae59ac5d8cf6ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/Phoenix/413 sin título_20261207184055.png"
-dest_files=["res://.godot/imported/413 sin título_20261207184055.png-99a2d9a0ad9de7f66f96a1d720c222ad.ctex"]
+source_file="res://assets/images/characters/Crow/death.png"
+dest_files=["res://.godot/imported/death.png-5f64cf44b1d7f6e246ae59ac5d8cf6ae.ctex"]
 
 [params]
 

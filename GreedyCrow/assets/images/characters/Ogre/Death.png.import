@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3c8k1ph5o0dm"
-path="res://.godot/imported/Deadcrow.png-4d77fabbc813419745e935f89d6b9380.ctex"
+uid="uid://dnvxmvjb35tks"
+path="res://.godot/imported/Death.png-d033cbcff35d39b1edf7ad1c81d632dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/Crow/Deadcrow.png"
-dest_files=["res://.godot/imported/Deadcrow.png-4d77fabbc813419745e935f89d6b9380.ctex"]
+source_file="res://assets/images/characters/Ogre/Death.png"
+dest_files=["res://.godot/imported/Death.png-d033cbcff35d39b1edf7ad1c81d632dc.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8ggc1t0n4hwi"
-path="res://.godot/imported/Deadphoenix.png-a99e2b9bbc3d7b909e5b7eacd3f6e183.ctex"
+uid="uid://d1rjkoo4m5vxn"
+path="res://.godot/imported/animations.png-a4b0075a8db9c15a41b89a7f41ddd4f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/Phoenix/Deadphoenix.png"
-dest_files=["res://.godot/imported/Deadphoenix.png-a99e2b9bbc3d7b909e5b7eacd3f6e183.ctex"]
+source_file="res://assets/images/characters/Phoenix/animations.png"
+dest_files=["res://.godot/imported/animations.png-a4b0075a8db9c15a41b89a7f41ddd4f7.ctex"]
 
 [params]
 

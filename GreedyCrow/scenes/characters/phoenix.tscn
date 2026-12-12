@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://d34p0yihkop71"]
+
+[ext_resource type="Texture2D" uid="uid://d1rjkoo4m5vxn" path="res://assets/images/characters/Phoenix/animations.png" id="1_byjbf"]
+[ext_resource type="Script" uid="uid://crecj26d5p5e1" path="res://scripts/characters/phoenix.gd" id="1_qlntd"]
+[ext_resource type="Texture2D" uid="uid://b8ggc1t0n4hwi" path="res://assets/images/characters/Phoenix/death.png" id="2_qlntd"]
+[ext_resource type="Script" uid="uid://xjxo8e6l8nen" path="res://scripts/items/hitbox.gd" id="4_mkb7f"]
+[ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/items/hurtbox.gd" id="5_tl0is"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0h2b"]
+size = Vector2(66, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkb7f"]
+atlas = ExtResource("1_byjbf")
+region = Rect2(0, 60, 67, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl0is"]
+atlas = ExtResource("1_byjbf")
+region = Rect2(67, 60, 67, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tsx7"]
+atlas = ExtResource("2_qlntd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ygax"]
+atlas = ExtResource("1_byjbf")
+region = Rect2(0, 0, 67, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdtic"]
+atlas = ExtResource("1_byjbf")
+region = Rect2(67, 0, 67, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8cqt"]
+atlas = ExtResource("1_byjbf")
+region = Rect2(134, 0, 67, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3q3j"]
+atlas = ExtResource("1_byjbf")
+region = Rect2(201, 0, 67, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whp6s"]
+atlas = ExtResource("1_byjbf")
+region = Rect2(268, 0, 67, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks8v3"]
+atlas = ExtResource("1_byjbf")
+region = Rect2(335, 0, 67, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kwduh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkb7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl0is")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tsx7")
+}],
+"loop": 1,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ygax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdtic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8cqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3q3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whp6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks8v3")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwduh"]
+size = Vector2(62, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mxgr"]
+size = Vector2(63, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wl3d"]
+size = Vector2(5, 0.609375)
+
+[node name="Phoenix" type="CharacterBody2D" unique_id=1642923936]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_qlntd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1658649196]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_m0h2b")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1617553323]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=1489089356]
+sprite_frames = SubResource("SpriteFrames_kwduh")
+animation = &"Attack"
+frame_progress = 0.52024204
+
+[node name="HitBox" type="Area2D" parent="Pivot" unique_id=1571663817]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("4_mkb7f")
+damage = 50.0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Pivot/HitBox" unique_id=1644248655]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_kwduh")
+debug_color = Color(0.67204565, 0.10303452, 0.1636926, 0.41960785)
+
+[node name="HurtBox" type="Area2D" parent="Pivot" unique_id=1104678733]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("5_tl0is")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HurtBox" unique_id=176140689]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_3mxgr")
+debug_color = Color(0.7613976, 0.2656232, 0.51202035, 0.41960785)
+
+[node name="AttackBox" type="Area2D" parent="Pivot" unique_id=1138193991]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/AttackBox" unique_id=1646331936]
+position = Vector2(-22, 30.304688)
+shape = SubResource("RectangleShape2D_4wl3d")
+debug_color = Color(0.5232289, 0.07601967, 0.19100857, 0.41960785)

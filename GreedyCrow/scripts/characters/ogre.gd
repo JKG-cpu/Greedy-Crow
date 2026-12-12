@@ -1,7 +1,7 @@
 class_name Ogre
 extends CharacterBody2D
 
-@export var speed: float = 250.0
+@export var speed: float = 230.0
 @export var detection_distance: float = 300.0
 @export var attacking_distance: float = 20.0
 
@@ -97,8 +97,9 @@ func _attacked(amount: float, _hitbox: Hitbox) -> void:
 	current_state = State.STUNNED
 	
 	if health <= 0:
+		anim.play(&"Death")
+		await get_tree().create_timer(5.0).timeout
 		queue_free()
-		#anim.play(&"Death")
 		return
 	
 	await get_tree().create_timer(0.4).timeout

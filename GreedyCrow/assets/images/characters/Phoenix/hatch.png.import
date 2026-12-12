@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2obts0etys7d"
-path="res://.godot/imported/Fenix Attack.png-ea86ea131d5e985a4164d8808b763c65.ctex"
+uid="uid://ddxctl75vikmh"
+path="res://.godot/imported/hatch.png-881a0838edf614f47e5e18399825a03f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/characters/Phoenix/Fenix Attack.png"
-dest_files=["res://.godot/imported/Fenix Attack.png-ea86ea131d5e985a4164d8808b763c65.ctex"]
+source_file="res://assets/images/characters/Phoenix/hatch.png"
+dest_files=["res://.godot/imported/hatch.png-881a0838edf614f47e5e18399825a03f.ctex"]
 
 [params]
 
