@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lv1vg52ucga3"
-path="res://.godot/imported/Safe 3.png-9004a826eea7ca24e6399b112abefa60.ctex"
+uid="uid://bc7yybly1hqgx"
+path="res://.godot/imported/Safe 2.png-aea16b6ad565877267bf494119a7b232.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tiles/Escenary/Safe 3.png"
-dest_files=["res://.godot/imported/Safe 3.png-9004a826eea7ca24e6399b112abefa60.ctex"]
+source_file="res://assets/images/items/Safe 2.png"
+dest_files=["res://.godot/imported/Safe 2.png-aea16b6ad565877267bf494119a7b232.ctex"]
 
 [params]
 

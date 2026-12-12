@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Greedy Crow"
-run/main_scene="uid://bkdrnnx2g853c"
+run/main_scene="uid://eb0rwbt6hnxd"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/images/icon.svg"
 
@@ -31,7 +31,6 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [global_group]
 
-weapon=""
 Crow=""
 
 [input]

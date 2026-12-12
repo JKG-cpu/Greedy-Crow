@@ -1,20 +1,17 @@
 class_name MapChunk
 extends TileMapLayer
 
-
 # --- TileSet Settings ---
 @export var source_id: int = 0
 @export var top_row_y: int = 1
 
-
 # --- Generation Settings ---
-@export var vertical_gap: int = 8 # Amt of tiles between each platform, change depending on character jump
-@export var minimum_platform_width: int = 2
-@export var maximum_platform_width: int = 5 
-@export var required_empty_space: int = 3 # Tile amount of empty space needed
-@export var platform_height: int = 2 # How many layers per platform
+@export var vertical_gap: int = 2
+@export var minimum_platform_width: int = 4
+@export var maximum_platform_width: int = 8
+@export var required_empty_space: int = 1
+@export var platform_height: int = 2
 @export var platforms_per_row: int = 2
-
 
 @onready var entities: Node2D = $Entities
 var rng := RandomNumberGenerator.new()
@@ -30,11 +27,10 @@ var spawn_rates: Array[Dictionary] = [
 
 var enemies: Array[PackedScene] = [
 	preload("res://scenes/characters/ogre.tscn"),
-	preload("res://scenes/characters/slime.tscn")	
 ]
 
-
-func generate(width: int, height: int, _current_height: int = 0) -> TileMapLayer:
+# Generation
+func generate(width: int, height: int) -> TileMapLayer:
 	clear()
 	spawn_points.clear()
 
@@ -74,7 +70,7 @@ func generate(width: int, height: int, _current_height: int = 0) -> TileMapLayer
 
 	return self
 
-
+# Platforms
 func _get_platform_atlas_coords(x_idx: int, total_w: int, y_idx: int) -> Vector2i:
 	var atlas_x: int = 1
 	if x_idx == 0:
@@ -95,11 +91,21 @@ func _get_platform_atlas_coords(x_idx: int, total_w: int, y_idx: int) -> Vector2
 	
 	return Vector2i(atlas_x, atlas_y)
 
-
 func _randomize_platform_amount(width: int) -> Vector2i:
-	return Vector2i(2, randi_range(4, width - required_empty_space))
+	var available_width := width / platforms_per_row
 
+	var max_width := available_width - required_empty_space
 
+	max_width = clampi(max_width, minimum_platform_width, maximum_platform_width)
+
+	var min_width := randi_range(
+		minimum_platform_width,
+		max_width
+	)
+
+	return Vector2i(min_width, max_width)
+
+# Spawning
 func _get_spawn_tag(x_idx: int, total_width: int, has_entity: bool) -> SpawnTypes:
 	if x_idx == 0 or x_idx == total_width - 1:
 		return SpawnTypes.NONE
@@ -121,7 +127,6 @@ func _get_spawn_tag(x_idx: int, total_width: int, has_entity: bool) -> SpawnType
 			return rate["item"]
 
 	return SpawnTypes.NONE
-
 
 func spawn_objects() -> void:
 	for cell_pos in spawn_points:
