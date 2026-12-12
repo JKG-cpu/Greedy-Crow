@@ -15,11 +15,15 @@ run/main_scene="uid://bkdrnnx2g853c"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/images/icon.svg"
 
+[autoload]
+
+SettingsManager="*uid://dg3k17kqv45yk"
+
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/stretch/scale=2.0
+window/stretch/scale=1.81
 
 [editor_plugins]
 
