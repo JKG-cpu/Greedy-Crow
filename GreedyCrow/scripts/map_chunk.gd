@@ -31,7 +31,7 @@ var enemies: Array[PackedScene] = [
 ]
 
 # Generation
-func generate(width: int, height: int, _current_height: int = 0) -> TileMapLayer:
+func generate(width: int, height: int) -> TileMapLayer:
 	clear()
 	spawn_points.clear()
 

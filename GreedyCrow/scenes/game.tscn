@@ -1,18 +1,129 @@
-[gd_scene format=3 uid="uid://bkdrnnx2g853c"]
+[gd_scene format=4 uid="uid://bkdrnnx2g853c"]
 
 [ext_resource type="Script" uid="uid://0w0g1wqldlco" path="res://scripts/main.gd" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://b63gmv6tn1cn5" path="res://scenes/helpers/ground.tscn" id="3_lbhrr"]
-[ext_resource type="PackedScene" uid="uid://c1y83uhlfekly" path="res://scenes/characters/crow.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://c0hl8nph0gu88" path="res://assets/images/tiles/stage1_tiles.png" id="2_yqjtg"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
+resource_name = "Stage 1 TileSet"
+texture = ExtResource("2_yqjtg")
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -5, 8, -5, 8, 8, -6, 8)
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+0:1/0/terrains_peering_bit/bottom_left_corner = 1
+0:1/0/terrains_peering_bit/left_side = 1
+0:1/0/terrains_peering_bit/top_left_corner = 1
+0:1/0/terrains_peering_bit/top_side = 1
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 6, -5, 5.5, 8, -8, 8)
+2:1/0/terrains_peering_bit/right_side = 1
+2:1/0/terrains_peering_bit/bottom_right_corner = 1
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+2:1/0/terrains_peering_bit/top_side = 1
+2:1/0/terrains_peering_bit/top_right_corner = 1
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 1
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -1.9304085, 1.686636, -0.08253765, -8, 2.957899, -8, -8)
+2:2/0/terrains_peering_bit/right_side = 1
+2:2/0/terrains_peering_bit/bottom_right_corner = 1
+2:2/0/terrains_peering_bit/bottom_side = 1
+2:2/0/terrains_peering_bit/bottom_left_corner = 1
+2:2/0/terrains_peering_bit/left_side = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+2:2/0/terrains_peering_bit/top_side = 0
+2:2/0/terrains_peering_bit/top_right_corner = 1
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 2.8369722, 0.14165688, 8, -8, 2.957899, -8, -8)
+1:2/0/terrains_peering_bit/right_side = 0
+1:2/0/terrains_peering_bit/bottom_right_corner = 1
+1:2/0/terrains_peering_bit/bottom_side = 1
+1:2/0/terrains_peering_bit/bottom_left_corner = 1
+1:2/0/terrains_peering_bit/left_side = 0
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 1
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.4278946, -8, 8, -8, 8, 2.4541025, 1.2861013, 8, -8, 8, -8, 2.0978518, -2.7357016, -0.9809909)
+0:2/0/terrains_peering_bit/right_side = 0
+0:2/0/terrains_peering_bit/bottom_right_corner = 1
+0:2/0/terrains_peering_bit/bottom_side = 1
+0:2/0/terrains_peering_bit/bottom_left_corner = 1
+0:2/0/terrains_peering_bit/left_side = 1
+0:2/0/terrains_peering_bit/top_left_corner = 1
+0:2/0/terrains_peering_bit/top_side = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+
+[sub_resource type="TileSet" id="TileSet_lnu2h"]
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Tile"
+terrain_set_0/terrain_0/color = Color(1, 1, 1, 1)
+terrain_set_0/terrain_1/name = "Air"
+terrain_set_0/terrain_1/color = Color(0, 0, 0, 1)
+sources/0 = SubResource("TileSetAtlasSource_yqjtg")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kwduh"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_m0h2b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwduh"]
+size = Vector2(22, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0h2b"]
 
 [node name="Node2D" type="Node2D" unique_id=2128438920]
 script = ExtResource("1_o5qli")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=769933994]
 
-[node name="Ground" parent="." unique_id=1862273139 instance=ExtResource("3_lbhrr")]
-position = Vector2(0, 75)
+[node name="Ground" type="TileMapLayer" parent="." unique_id=949731854]
+tile_map_data = PackedByteArray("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")
+tile_set = SubResource("TileSet_lnu2h")
 
-[node name="Crow" parent="." unique_id=1216901156 instance=ExtResource("3_lnu2h")]
-position = Vector2(-189, -1)
+[node name="Barriers" type="Area2D" parent="." unique_id=382036691]
 
-[node name="Camera2D" type="Camera2D" parent="Crow" unique_id=985446921]
+[node name="Left" type="CollisionShape2D" parent="Barriers" unique_id=739507640]
+position = Vector2(126, -2)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_kwduh")
+
+[node name="Right" type="CollisionShape2D" parent="Barriers" unique_id=8834434]
+position = Vector2(997, 0)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_m0h2b")
+
+[node name="Spawn" type="Area2D" parent="." unique_id=873947394]
+
+[node name="Player" type="CollisionShape2D" parent="Spawn" unique_id=663811852]
+position = Vector2(552, -27)
+shape = SubResource("RectangleShape2D_kwduh")
+
+[node name="Chunk" type="CollisionShape2D" parent="Spawn" unique_id=1583189853]
+position = Vector2(143, -31)
+shape = SubResource("RectangleShape2D_m0h2b")

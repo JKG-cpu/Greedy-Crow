@@ -75,7 +75,6 @@ func _physics_process(delta: float) -> void:
 
 func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 	health -= dmg
-	print("Damage taken: ", dmg)
 	
 	# INFO: Restart game signal needs to be sent
 	if health <= 0:
