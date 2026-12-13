@@ -127,9 +127,7 @@ func _game_won(win: bool) -> void:
 	
 	go_scene.show_window(win)
 	
-	add_child(go_scene)
-	
-	$pauseLayer/overlay.hide()
+	$pauseLayer/overlay.add_child(go_scene)
 	
 	center_node(go_scene)
 

@@ -14,6 +14,7 @@ var coins: int = 0
 var tile_size: int = 16
 var winning_level: int = 200
 var current_level: int = 0 # Calculate for tiles
+var start_y: float = 0.0
 
 @onready var anim: AnimatedSprite2D = $Pivot/AnimatedSprite2D
 @onready var pivot: Node2D = $Pivot
@@ -27,8 +28,8 @@ var current_state: State = State.IDLE
 
 func _ready() -> void:
 	health = max_health
+	start_y = global_position.y
 	hurtbox.hit_recieved.connect(_take_damage)
-	
 	projectile_area.disable_mode = CollisionObject2D.DISABLE_MODE_KEEP_ACTIVE
 
 func _physics_process(delta: float) -> void:
@@ -112,7 +113,12 @@ func collect_coin() -> void:
 	coin_collected.emit(coins)
 
 func calc_current_level() -> void:
-	current_level = global_position.y / tile_size
-
+	if not can_act:
+		return
+		
+	var distance_climbed: float = start_y - global_position.y
+	current_level = int(distance_climbed / tile_size)
+	
 	if current_level >= winning_level:
+		can_act = false
 		game_won.emit(true)
