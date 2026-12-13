@@ -11,7 +11,7 @@ var health: float
 var has_jumped: bool = false
 var can_act: bool = true
 var coins: int = 0
-var tile_size: int = 32
+var tile_size: int = 16
 var winning_level: int = 200
 var current_level: int = 0 # Calculate for tiles
 

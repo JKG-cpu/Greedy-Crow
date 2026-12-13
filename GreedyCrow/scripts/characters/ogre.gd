@@ -2,7 +2,7 @@ class_name Ogre
 extends CharacterBody2D
 
 @export var speed: float = 230.0
-@export var detection_distance: float = 300.0
+@export var detection_distance: float = 100.0
 @export var attacking_distance: float = 20.0
 
 enum State { IDLE, CHASE, ATTACK, STUNNED }

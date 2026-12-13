@@ -1,16 +1,13 @@
 extends Control
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	center_node($settingsMenu)
+	center_node($creditsMenu)
 
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+func center_node(node: Control) -> void:
+	node.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	node.position = (get_viewport_rect().size - node.size) / 2.0
 
 
 func _on_play_button_pressed() -> void:
@@ -20,9 +17,6 @@ func _on_play_button_pressed() -> void:
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 	
-
-
-
 func _on_settings_button_pressed() -> void:
 	$menu_buttons.hide()
 	$settingsMenu.open()

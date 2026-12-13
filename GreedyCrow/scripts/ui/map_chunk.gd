@@ -26,8 +26,7 @@ var spawn_rates: Array[Dictionary] = [
 ]
 
 var enemies: Array[PackedScene] = [
-	preload("res://scenes/characters/ogre.tscn"),
-	preload("res://scenes/characters/egg.tscn")
+	preload("res://scenes/characters/ogre.tscn")
 ]
 
 # Generation
