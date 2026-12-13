@@ -12,6 +12,7 @@ extends Node2D
 const MAP_CHUNK_SCENE: PackedScene = preload("res://scenes/map_chunk.tscn")
 const LAVA_SCENE: PackedScene = preload("res://scenes/rising_lava.tscn")
 const PLAYER_SCENE: PackedScene = preload("res://scenes/characters/crow.tscn")
+const GAME_OVER_SCENE: PackedScene = preload("res://scenes/ui/game_over.tscn")
 
 @export var chunk_width: int = 200 # X Map Size
 @export var chunk_height: int = 300 # Y Map Size
@@ -111,6 +112,7 @@ func start_lava() -> void:
 func spawn_player() -> void:
 	var player_scene := PLAYER_SCENE.instantiate()
 	player_scene.global_position = player_spawn.global_position
+	player_scene.game_won.connect(_game_won)
 	add_child(player_scene)
 	var camera := Camera2D.new()
 	camera.zoom = Vector2(0.65, 0.65)
@@ -119,3 +121,16 @@ func spawn_player() -> void:
 	player_scene.add_child(camera)
 	camera.make_current()
 	camera.reset_smoothing()
+
+func _game_won(win: bool) -> void:
+	var go_scene := GAME_OVER_SCENE.instantiate()
+	
+	go_scene.show_window(win)
+	
+	$pauseLayer/overlay.add_child(go_scene)
+	
+	center_node(go_scene)
+
+func center_node(node: Control) -> void:
+	node.set_anchors_preset(Control.PRESET_CENTER)
+	node.position = (get_viewport_rect().size - node.size) / 2.0
