@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cr3fktoitk3ka" path="res://scripts/hud.gd" id="1_5ysmq"]
 [ext_resource type="FontFile" uid="uid://bl4ajo3vf1fxq" path="res://assets/fonts/PixelifySans-Regular.ttf" id="1_oo0fn"]
 [ext_resource type="Texture2D" uid="uid://csmd815elgdwy" path="res://assets/images/items/coin.png" id="2_5ysmq"]
+[ext_resource type="FontFile" uid="uid://dytlpanaydt2i" path="res://assets/fonts/PixelifySans-SemiBold.ttf" id="3_6fi6k"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6fi6k"]
 load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
@@ -101,6 +102,7 @@ offset_left = 1.0
 offset_top = -1.0
 offset_right = 113.0
 offset_bottom = 22.0
+theme_override_fonts/font = ExtResource("3_6fi6k")
 text = "HEIGHT"
 horizontal_alignment = 1
 
@@ -109,6 +111,7 @@ layout_mode = 0
 offset_top = 15.0
 offset_right = 112.0
 offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("3_6fi6k")
 text = "0 TILES"
 horizontal_alignment = 1
 
@@ -133,10 +136,11 @@ texture = ExtResource("2_5ysmq")
 
 [node name="coinLabel" type="Label" parent="Control/coinPanel" unique_id=815530134]
 layout_mode = 0
-offset_left = 32.0
-offset_top = 5.0
-offset_right = 72.0
-offset_bottom = 28.0
+offset_left = 31.0
+offset_top = 6.0
+offset_right = 76.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_6fi6k")
 text = "0/100"
 horizontal_alignment = 1
 
