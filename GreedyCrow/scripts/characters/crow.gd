@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 
-signal player_dead
+signal coin_collected(total: int)
+signal game_won(yes: bool)
 
 @export var speed: float = 250.0
 @export var jump: float = 450.0
@@ -10,7 +11,9 @@ var health: float
 var has_jumped: bool = false
 var can_act: bool = true
 var coins: int = 0
-signal coin_collected(total: int)
+var tile_size: int = 32
+var winning_level: int = 200
+var current_level: int = 0 # Calculate for tiles
 
 @onready var anim: AnimatedSprite2D = $Pivot/AnimatedSprite2D
 @onready var pivot: Node2D = $Pivot
@@ -75,6 +78,7 @@ func _physics_process(delta: float) -> void:
 		State.SHOOT:
 			anim.play(&"Shoot")
 
+	calc_current_level()
 
 func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 	health -= dmg
@@ -82,7 +86,7 @@ func _take_damage(dmg: float, _hitbox: Hitbox) -> void:
 	
 	if health <= 0:
 		can_act = false
-		player_dead.emit()
+		game_won.emit(false)
 		anim.play(&"Death")
 		
 		await get_tree().create_timer(10.0).timeout
@@ -106,3 +110,9 @@ func collect_coin() -> void:
 		return
 	coins += 1
 	coin_collected.emit(coins)
+
+func calc_current_level() -> void:
+	current_level = global_position.y / tile_size
+
+	if current_level >= winning_level:
+		game_won.emit(true)

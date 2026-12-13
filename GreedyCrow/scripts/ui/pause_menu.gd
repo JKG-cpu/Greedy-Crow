@@ -13,6 +13,10 @@ func _ready() -> void:
 	fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
 	back_button.pressed.connect(_on_back_pressed)
 
+func toggle_pause() -> void:
+	var is_paused = !get_tree().paused
+	get_tree().paused = is_paused
+	visible = is_paused
 
 func open() -> void:
 	volume_slider.set_value_no_signal(SettingsManager.volume)
@@ -21,6 +25,8 @@ func open() -> void:
 
 	show()
 	volume_slider.grab_focus()
+	
+	toggle_pause()
 
 func _on_volume_changed(value: float) -> void:
 	SettingsManager.set_volume(value)
@@ -35,12 +41,15 @@ func _on_back_pressed() -> void:
 	SettingsManager.save_settings()
 	hide()
 	back_pressed.emit()
+	
+	toggle_pause()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not is_visible_in_tree():
-		return
-
-	if event.is_action_pressed("ui_cancel"):
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
-		_on_back_pressed()
+		
+		if visible:
+			_on_back_pressed()
+		else:
+			open()

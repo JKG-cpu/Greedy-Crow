@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b051a0pu5q0g" path="res://scenes/background.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://d4bix1vpnuytf" path="res://scenes/hud.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://cafur06kmtmug" path="res://scenes/ui/pause_menu.tscn" id="6_p57ef"]
+[ext_resource type="AudioStream" uid="uid://du3wxlxp38w4u" path="res://assets/Levelone theme.wav" id="7_u5sy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 resource_name = "Stage 1 TileSet"
@@ -112,6 +113,10 @@ script = ExtResource("1_o5qli")
 chunk_width = 96
 chunk_height = 200
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2050455620]
+stream = ExtResource("7_u5sy4")
+autoplay = true
+
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=769933994]
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=949731854]
@@ -145,7 +150,8 @@ enabled = false
 
 [node name="BackgroundLayer" parent="." unique_id=1522089561 instance=ExtResource("4_lbhrr")]
 
-[node name="HUD" parent="." unique_id=286229523 instance=ExtResource("5_iywne")]
+[node name="HUD" parent="." unique_id=286229523 node_paths=PackedStringArray("pause_menu") instance=ExtResource("5_iywne")]
+pause_menu = NodePath("../pauseLayer/overlay/pauseMenu")
 
 [node name="pauseLayer" type="CanvasLayer" parent="." unique_id=631411711]
 layer = 10

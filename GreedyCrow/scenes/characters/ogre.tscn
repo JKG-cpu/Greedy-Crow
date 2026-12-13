@@ -122,8 +122,8 @@ sprite_frames = SubResource("SpriteFrames_kaqnl")
 animation = &"Death"
 
 [node name="HitBox" type="Area2D" parent="Pivot" unique_id=1214772017]
-collision_layer = 0
-collision_mask = 16
+collision_layer = 16
+collision_mask = 2
 script = ExtResource("3_fxfo6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitBox" unique_id=131986451]
