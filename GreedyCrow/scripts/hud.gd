@@ -24,3 +24,7 @@ func _process(_delta: float) -> void:
 	coin_label.text = str(crow.get("coins"))
 	best_height_px = maxf(best_height_px, start_y - crow.global_position.y)
 	height_label.text = "%d tiles" % floori(best_height_px / 16.0)
+
+
+func _ready() -> void:
+	pause_button.pressed.connect(pause_menu.open)

@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://valk8muy208d" path="res://scripts/items/hurtbox.gd" id="4_mybf1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kaqnl"]
-height = 32.0
+height = 34.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ehp8t"]
 atlas = ExtResource("2_mybf1")
@@ -132,8 +132,8 @@ animations = [{
 size = Vector2(20, 4)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kwduh"]
-radius = 8.0
-height = 28.0
+radius = 12.0
+height = 34.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kaqnl"]
 size = Vector2(9, 4)
@@ -148,6 +148,8 @@ shape = SubResource("CapsuleShape2D_kaqnl")
 [node name="Pivot" type="Node2D" parent="." unique_id=778818827]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=760180463]
+position = Vector2(1.0000007, -1.0000014)
+scale = Vector2(1.25, 1.1875)
 sprite_frames = SubResource("SpriteFrames_uy3nd")
 animation = &"Death"
 

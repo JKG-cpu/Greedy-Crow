@@ -41,6 +41,63 @@ texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uo2fv"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_047uy"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_uo2fv")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5pdws"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hd3ao"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_5pdws")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.627451, 0.5019608, 0.627451, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0i1j5"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mphia"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_0i1j5")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0m4u7"]
+load_path = "res://.godot/imported/ui_tile.png-8f1d7f7591ede3a5fd131110517a91f3.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_apjy4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_0m4u7")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
 [node name="HUD" type="CanvasLayer" unique_id=286229523]
 process_mode = 3
 layer = 5
@@ -153,3 +210,12 @@ offset_left = -44.0
 offset_top = 10.0
 offset_right = -10.0
 offset_bottom = 44.0
+theme_override_fonts/font = ExtResource("3_6fi6k")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_047uy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hd3ao")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mphia")
+theme_override_styles/focus = SubResource("StyleBoxTexture_apjy4")
+text = "H"
+
+[connection signal="ready" from="." to="." method="_on_ready"]
